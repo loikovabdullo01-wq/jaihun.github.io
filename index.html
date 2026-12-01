@@ -369,68 +369,70 @@ tg:{search:'Ҷустуҷӯи маҳсулот...',b1:'Тахфифот то 30%'
 ru:{search:'Поиск товаров...',b1:'Скидки до 30%',b1d:'На все свежие продукты',b2:'Бесплатная доставка',b2d:'При заказе от 200 с.',cats:'Категории',pop:'Популярные товары',disc:'Акции и скидки',all:'Все',cat:'Каталог',found:'товаров',added:'добавлен в корзину',cart:'Корзина',clear:'Очистить',cartEmpty:'Корзина пуста',cartEmptyD:'Добавьте товары из каталога',toCat:'В каталог',checkout:'Оформление заказа',name:'Ваше имя',phone:'Телефон',address:'Адрес доставки',items:'Товары',delivery:'Доставка',free:'Бесплатно',total:'Итого',fav:'Избранное',favEmpty:'В избранном пусто',favEmptyD:'Добавляйте товары, чтобы не потерять их',home:'Главная',profile:'Профиль',guest:'Гость',noPhone:'Телефон не указан',theme:'Тёмная тема',langName:'Язык: Русский',clearData:'Очистить данные',myOrders:'Мои заказы',addr:'Адрес доставки',support:'Служба поддержки',about:'О приложении',inStock:'В наличии',orderMsg:'Напишите менеджеру для подтверждения заказа.',newName:'Новое имя',newAddr:'Новый адрес',save:'Сохранить',cancel:'Отмена',noOrders:'У вас пока нет заказов.',aboutText:'JAIHUN MARKET - продуктовый интернет-магазин. Версия 2.0',call:'Позвонить',sortDef:'По умолчанию',asc:'Дешевле',desc:'Дороже',az:'По названию',similar:'Похожие товары',recent:'Вы смотрели',none:'Ничего не найдено',left:'До бесплатной доставки: {n}',freeOk:'Доставка бесплатная!',badPhone:'Введите номер телефона',sent:'Заказ отправлен',copied:'Ссылка скопирована',saved:'Сохранено',confirm:'Очистить все данные?',pcs:'шт',about2:'О товаре',welcome:'Добро пожаловать!',welcomeD:'Укажите свои данные для быстрой доставки. Это нужно сделать один раз.',cont:'Продолжить',reqName:'Введите имя',reqAddr:'Введите адрес доставки'},
 en:{search:'Search products...',b1:'Up to 30% OFF',b1d:'On all fresh products',b2:'Free Delivery',b2d:'On orders over 200 s.',cats:'Categories',pop:'Popular Products',disc:'Discounts',all:'All',cat:'Catalog',found:'items',added:'added to cart',cart:'Cart',clear:'Clear',cartEmpty:'Cart is empty',cartEmptyD:'Add products from catalog',toCat:'To Catalog',checkout:'Checkout',name:'Your Name',phone:'Phone',address:'Delivery Address',items:'Items',delivery:'Delivery',free:'Free',total:'Total',fav:'Favorites',favEmpty:'Favorites is empty',favEmptyD:'Add products to save them',home:'Home',profile:'Profile',guest:'Guest',noPhone:'Phone not specified',theme:'Dark Theme',langName:'Language: English',clearData:'Clear Data',myOrders:'My Orders',addr:'Delivery Address',support:'Support',about:'About App',inStock:'In Stock',orderMsg:'Message the manager to confirm the order.',newName:'New Name',newAddr:'New Address',save:'Save',cancel:'Cancel',noOrders:'You have no orders yet.',aboutText:'JAIHUN MARKET - grocery online store. Version 2.0',call:'Call',sortDef:'Default',asc:'Cheapest',desc:'Most expensive',az:'By name',similar:'Similar products',recent:'Recently viewed',none:'Nothing found',left:'Free delivery in: {n}',freeOk:'Delivery is free!',badPhone:'Enter your phone number',sent:'Order sent',copied:'Link copied',saved:'Saved',confirm:'Clear all data?',pcs:'pcs',about2:'About product',welcome:'Welcome!',welcomeD:'Enter your details for fast delivery. You only need to do this once.',cont:'Continue',reqName:'Enter your name',reqAddr:'Enter your delivery address'}
 };
-const CATS=[
-{id:'all',emoji:'🛍️',tg:'Ҳама',ru:'Все',en:'All'},
-{id:'b1',emoji:'🌾',tg:'Бакалея 1',ru:'Бакалея 1',en:'Grocery 1'},
-{id:'b2',emoji:'🛢️',tg:'Равған ва Соусҳо',ru:'Масла и Соусы',en:'Oils & Sauces'},
-{id:'g1',emoji:'🥫',tg:'Гастрономия',ru:'Гастрономия',en:'Deli'},
-{id:'mk',emoji:'🥛',tg:'Ширӣ',ru:'Молочные',en:'Dairy'},
-{id:'sw',emoji:'🍫',tg:'Шириниҳо',ru:'Сладости',en:'Sweets'},
-{id:'ch',emoji:'🧴',tg:'Химияи маишӣ',ru:'Бытовая химия',en:'Household'}];
+const CATS = [
+    { id:'all', emoji:'🛍️', tg:'Ҳама', ru:'Все', en:'All' },
+    { id:'b1',  emoji:'🌾', tg:'Бакалея 1', ru:'Бакалея 1', en:'Grocery 1' },
+    { id:'b2',  emoji:'🛢️', tg:'Равған ва Соусҳо', ru:'Масла и Соусы', en:'Oils & Sauces' },
+    { id:'g1',  emoji:'🥫', tg:'Гастрономия', ru:'Гастрономия', en:'Deli' },
+    { id:'mk',  emoji:'🥛', tg:'Ширӣ', ru:'Молочные', en:'Dairy' },
+    { id:'sw',  emoji:'🍫', tg:'Шириниҳо', ru:'Сладости', en:'Sweets' },
+    { id:'ch',  emoji:'🧴', tg:'Химияи маишӣ', ru:'Бытовая химия', en:'Household' }
+];
 
-const IM={oil:'1474979266404-7eaacbcd87c5',oil2:'1620706857370-e1b9770e8bb1',mayo:'1577906096429-f73c2c312435',tom:'1601312378427-8226e2df9383',gel:'1610557892470-55d9e80c0bce',soap:'1600857544200-b2f666a9a2ec',nap:'1584305574647-0cc9ebec5f8a',milk:'1550583724-b2692b85b150',pasta:'1551462147-37885acc36f1',yog:'1488477181946-6428a0291777',cook:'1499636136210-6f4ee915583e',tea:'1594631252845-29fc4cc8cde9',cof:'1559525839-b184a4d698c7',salt:'1626197031507-c17099753214',spice:'1596040033229-a9821ebd058d',paste:'1582284540020-8acbe03f4924',cream:'1563805042-7684c019e1cb',fairy:'1585671963253-1e1c4e0b3c9a',candy:'1582058091505-f87a2e55a40f',choc:'1511381939415-e44015466834',chips:'1566478989037-eec170784d0b',peas:'1592924357228-91a4daadcfea'};
-const img=k=>k?`https://images.unsplash.com/photo-${IM[k]}?auto=format&fit=crop&w=300&q=80`:'';
+const PRODUCTS = [
+    { id:'p1',  cat:'b2', emoji:'🛢️', img:'22.jpeg', tg:'Равғани Золотая корона 10л', ru:'Масло Золотая корона 10л', en:'Golden Crown Oil 10L', w:'10 л', price:170, oldPrice:0, desc:'Равғани офтобпараст барои пухтупаз.', comp:'Равғани офтобпараст.', indic:'Барои пухтани таомҳо.' },
+    { id:'p2',  cat:'b2', emoji:'🛢️', img:'25.jpeg', tg:'Равғани Золотая корона 5л', ru:'Масло Золотая корона 5л', en:'Golden Crown Oil 5L', w:'5 л', price:80, oldPrice:0, desc:'Равғани офтобпараст.', comp:'Равғани офтобпараст.', indic:'Барои пухтупаз.' },
+    { id:'p3',  cat:'b2', emoji:'🌻', img:'26.png', tg:'Равғани семечка 1л', ru:'Масло семечка 1л', en:'Sunflower Oil 1L', w:'1 л', price:33, oldPrice:0, desc:'Равғани тозаи офтобпараст.', comp:'Равғани офтобпараст.', indic:'Барои пухтупаз.' },
+    { id:'p4',  cat:'g1', emoji:'🥫', img:'23.jpeg', tg:'Майнез 1', ru:'Майонез 1', en:'Mayonnaise 1', w:'1 дона', price:33, oldPrice:0, desc:'Майонези болаззат.', comp:'Равған, тухм, сирко.', indic:'Барои салатҳо.' },
+    { id:'p5',  cat:'g1', emoji:'🥫', img:'27.jpeg', tg:'Майнез 2', ru:'Майонез 2', en:'Mayonnaise 2', w:'1 дона', price:33, oldPrice:0, desc:'Майонези болаззат.', comp:'Равған, тухм, сирко.', indic:'Барои салатҳо.' },
+    { id:'p6',  cat:'b2', emoji:'🍅', img:'28.jpeg', tg:'Хазар тостени 1', ru:'Хазар тостени 1', en:'Khazar Toast 1', w:'1 дона', price:37, oldPrice:0, desc:'Соуси болаззат.', comp:'Помидор, адвиёт.', indic:'Барои гӯшт ва нон.' },
+    { id:'p7',  cat:'b2', emoji:'🍅', img:'29.jpeg', tg:'Хазар тостени 2', ru:'Хазар тостени 2', en:'Khazar Toast 2', w:'1 дона', price:30, oldPrice:0, desc:'Соуси болаззат.', comp:'Помидор, адвиёт.', indic:'Барои гӯшт ва нон.' },
+    { id:'p8',  cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Гели шустушӯи Весна 2л', ru:'Гель для стирки Весна 2л', en:'Vesna Laundry Gel 2L', w:'2 л', price:33, oldPrice:0, desc:'Гели шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p9',  cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Гели шустушӯи Эконом 3л', ru:'Гель для стир. Эконом 3л', en:'Economy Laundry Gel 3L', w:'3 л', price:45, oldPrice:0, desc:'Гели шустушӯии арзон.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p10', cat:'ch', emoji:'🧼', img:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=300&q=80', tg:'Собуни Завка', ru:'Мыло Завка', en:'Zavka Soap', w:'1 дона', price:6, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p11', cat:'ch', emoji:'🧺', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Парашок Галенуи 3кг', ru:'Порошок Галенуи 3кг', en:'Galenui Powder 3kg', w:'3 кг', price:55, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p12', cat:'ch', emoji:'🧺', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Парашок Айна 450г', ru:'Порошок Айна 450г', en:'Aina Powder 450g', w:'450 г', price:12, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p13', cat:'ch', emoji:'🧻', img:'https://images.unsplash.com/photo-1584305574647-0cc9ebec5f8a?auto=format&fit=crop&w=300&q=80', tg:'Салфетка 130шт', ru:'Салфетки 130шт', en:'Napkins 130pcs', w:'130 шт', price:10, oldPrice:0, desc:'Салфеткаҳои коғазӣ.', comp:'Коғаз.', indic:'Барои миз.' },
+    { id:'p14', cat:'b1', emoji:'🥛', img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80', tg:'Сгушенка 380г 8,5%', ru:'Сгущенка 380г 8,5%', en:'Condensed Milk 380g', w:'380 г', price:10, oldPrice:0, desc:'Шири ғафс.', comp:'Шир, шакар.', indic:'Барои ширинӣ.' },
+    { id:'p15', cat:'b1', emoji:'🍝', img:'https://images.unsplash.com/photo-1551462147-37885acc36f1?auto=format&fit=crop&w=300&q=80', tg:'Макарон Макбул 1кг', ru:'Макароны Макбул 1кг', en:'Makbul Pasta 1kg', w:'1 кг', price:12, oldPrice:0, desc:'Макарони хушк.', comp:'Орди гандум.', indic:'Барои таомҳо.' },
+    { id:'p16', cat:'b1', emoji:'🍝', img:'https://images.unsplash.com/photo-1551462147-37885acc36f1?auto=format&fit=crop&w=300&q=80', tg:'Макарон Добродея 400г', ru:'Макароны Добродея 400г', en:'Dobrodeya Pasta 400g', w:'400 г', price:10, oldPrice:0, desc:'Макарони хушк.', comp:'Орди гандум.', indic:'Барои таомҳо.' },
+    { id:'p17', cat:'b1', emoji:'🍬', img:'', tg:'Набот', ru:'Набот (Сахар)', en:'Rock Sugar', w:'1 кг', price:15, oldPrice:0, desc:'Наботи табиӣ.', comp:'Шакар.', indic:'Барои чой.' },
+    { id:'p18', cat:'mk', emoji:'🥛', img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=300&q=80', tg:'Ёгурт 95г', ru:'Йогурт 95г', en:'Yogurt 95g', w:'95 г', price:4, oldPrice:0, desc:'Ёгурти болаззат.', comp:'Шир, мева.', indic:'Барои истеъмол.' },
+    { id:'p19', cat:'sw', emoji:'🍪', img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80', tg:'Печен Зарпанд', ru:'Печенье Зарпанд', en:'Zarpand Cookies', w:'1 кг', price:40, oldPrice:0, desc:'Печени болаззат.', comp:'Орд, шакар, равған.', indic:'Барои чой.' },
+    { id:'p20', cat:'sw', emoji:'🍪', img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80', tg:'Печен Стела 100г', ru:'Печенье Стела 100г', en:'Stella Cookies 100g', w:'100 г', price:10, oldPrice:0, desc:'Печени хушк.', comp:'Орд, шакар, равған.', indic:'Барои чой.' },
+    { id:'p21', cat:'b2', emoji:'🍅', img:'https://images.unsplash.com/photo-1601312378427-8226e2df9383?auto=format&fit=crop&w=300&q=80', tg:'Кетчуп Остриц', ru:'Кетчуп Остриц', en:'Ostrich Ketchup', w:'1 дона', price:10, oldPrice:0, desc:'Кетчупи тез.', comp:'Помидор, адвиёт.', indic:'Барои таомҳо.' },
+    { id:'p22', cat:'g1', emoji:'🍵', img:'24.jpeg', tg:'Чой Кок 200г', ru:'Чай Кок 200г', en:'Kok Tea 200g', w:'200 г', price:10, oldPrice:0, desc:'Чойи хушбӯй.', comp:'Барги чой.', indic:'Барои нӯшидан.' },
 
-// [категория, emoji, фото, tg, ru, en, вес, цена, старая цена (демо-скидка)]
-const RAW=[
-['b2','🛢️','oil','Равғани Золотая корона 10л','Масло Золотая корона 10л','Golden Crown Oil 10L','10 л',170,190],
-['b2','🛢️','oil2','Равғани Золотая корона 5л','Масло Золотая корона 5л','Golden Crown Oil 5L','5 л',80],
-['b2','🌻','oil2','Равғани семечка 1л','Масло семечка 1л','Sunflower Oil 1L','1 л',33],
-['g1','🥫','mayo','Майнез 1','Майонез 1','Mayonnaise 1','1 дона',33,38],
-['g1','🥫','mayo','Майнез 2','Майонез 2','Mayonnaise 2','1 дона',33],
-['b2','🍅','tom','Хазар тостени 1','Хазар тостени 1','Khazar Toast 1','1 дона',37],
-['b2','🍅','tom','Хазар тостени 2','Хазар тостени 2','Khazar Toast 2','1 дона',30],
-['ch','🧴','gel','Гели шустушӯи Весна 2л','Гель для стирки Весна 2л','Vesna Laundry Gel 2L','2 л',33],
-['ch','🧴','gel','Гели шустушӯи Эконом 3л','Гель для стир. Эконом 3л','Economy Laundry Gel 3L','3 л',45],
-['ch','🧼','soap','Собуни Завка','Мыло Завка','Zavka Soap','1 дона',6],
-['ch','🧺','gel','Парашок Галенуи 3кг','Порошок Галенуи 3кг','Galenui Powder 3kg','3 кг',55],
-['ch','🧺','gel','Парашок Айна 450г','Порошок Айна 450г','Aina Powder 450g','450 г',12],
-['ch','🧻','nap','Салфетка 130шт','Салфетки 130шт','Napkins 130pcs','130 шт',10],
-['b1','🥛','milk','Сгушенка 380г 8,5%','Сгущенка 380г 8,5%','Condensed Milk 380g','380 г',10],
-['b1','🍝','pasta','Макарон Макбул 1кг','Макароны Макбул 1кг','Makbul Pasta 1kg','1 кг',12],
-['b1','🍝','pasta','Макарон Добродея 400г','Макароны Добродея 400г','Dobrodeya Pasta 400g','400 г',10],
-['b1','🍬','','Набот','Набот (Сахар)','Rock Sugar','1 кг',15],
-['mk','🥛','yog','Ёгурт 95г','Йогурт 95г','Yogurt 95g','95 г',4],
-['sw','🍪','cook','Печен Зарпанд','Печенье Зарпанд','Zarpand Cookies','1 кг',40,46],
-['sw','🍪','cook','Печен Стела 100г','Печенье Стела 100г','Stella Cookies 100g','100 г',10],
-['b2','🍅','tom','Кетчуп Остриц','Кетчуп Остриц','Ostrich Ketchup','1 дона',10],
-['g1','🍵','tea','Чой Кок 200г','Чай Кок 200г','Kok Tea 200g','200 г',10],
-['g1','☕','cof','Кофе Жокей','Кофе Жокей','Jockey Coffee','1 дона',30],
-['b1','🧂','salt','Намак','Соль','Salt','1 кг',5],
-['b1','🧂','salt','Намаки Росток 90г','Соль Росток 90г','Rostok Salt 90g','90 г',5],
-['b1','🥘','spice','Приправа барои палав 150г','Приправа для плова 150г','Pilaf Spices 150g','150 г',10],
-['b2','🥫','paste','Томатни паста Plurha','Томатная паста Plurha','Plurha Tomato Paste','1 дона',22],
-['sw','🍦','cream','Крем Шефдукат 1литр','Крем Шефдукат 1л','Chefducat Cream 1L','1 л',40],
-['ch','🧴','fairy','Фери Рамил 1кг','Фейри Рамил 1кг','Fairy Ramiel 1kg','1 кг',18],
-['sw','🍪','cook','Печен Лайко 2кг','Печенье Лайко 2кг','Laiko Cookies 2kg','2 кг',40],
-['sw','🍬','candy','Понда 1кг','Понда 1кг','Ponda Candy 1kg','1 кг',55,62],
-['sw','🍬','candy','Уско 2кг','Уско 2кг','Usko Candy 2kg','2 кг',25],
-['sw','🍫','choc','Шакалод Френси','Шоколад Френси','Frenzy Chocolate','1 дона',50],
-['sw','🍫','choc','Шакалод Кракант','Шоколад Кракант','Cracant Chocolate','1 дона',55],
-['ch','🧺','gel','Степ','Степ (Порошок)','Step Powder','1 дона',65],
-['sw','🍫','choc','Каровка','Коровка','Korovka','1 дона',35],
-['sw','🍫','choc','Шакалод Долар','Шоколад Доллар','Dollar Chocolate','1 дона',50],
-['sw','🥔','chips','Чипа','Чипсы','Chips','1 дона',15],
-['b1','🫛','peas','Гарошек','Горошек','Peas','1 дона',15],
-['b1','🌽','peas','Кукуруз','Кукуруза','Corn','1 дона',15],
-['ch','🧼','soap','Собуни Раял','Мыло Раял','Royal Soap','1 дона',8],
-['ch','🧼','soap','Собуни Крис','Мыло Крис','Chris Soap','1 дона',8],
-['ch','🧼','','Собуни Дуру','Мыло Дуру','Duru Soap','1 дона',10],
-['ch','🧴','fairy','Фери Хот Пус Автомат','Фейри Хот Плюс Автомат','Fairy Hot Plus Auto','1 дона',20],
-['ch','🧴','fairy','Фери Аве','Фейри Аве','Fairy Ave','1 дона',18],
-['ch','🧴','','Фери Файз','Фейри Файз','Fairy Faiz','1 дона',20]];
-const PRODUCTS=RAW.map((r,i)=>({id:'p'+(i+1),cat:r[0],emoji:r[1],img:img(r[2]),tg:r[3],ru:r[4],en:r[5],w:r[6],price:r[7],old:r[8]||0}));
-const byId=id=>PRODUCTS.find(p=>p.id===id);
+    // ← Кофе Жокей (сюда можно вставить свою прямую ссылку)
+    { id:'p23', cat:'g1', emoji:'☕', img:'21.jpg', tg:'Кофе Жокей', ru:'Кофе Жокей', en:'Jockey Coffee', w:'1 дона', price:30, oldPrice:0, desc:'Кофеи хушбӯй.', comp:'Донаҳои кофе.', indic:'Барои нӯшидан.' },
+
+    { id:'p24', cat:'b1', emoji:'🧂', img:'https://images.unsplash.com/photo-1626197031507-c17099753214?auto=format&fit=crop&w=300&q=80', tg:'Намак', ru:'Соль', en:'Salt', w:'1 кг', price:5, oldPrice:0, desc:'Намаки ошӣ.', comp:'Намак.', indic:'Барои таом.' },
+    { id:'p25', cat:'b1', emoji:'🧂', img:'https://images.unsplash.com/photo-1626197031507-c17099753214?auto=format&fit=crop&w=300&q=80', tg:'Намаки Росток 90г', ru:'Соль Росток 90г', en:'Rostok Salt 90g', w:'90 г', price:5, oldPrice:0, desc:'Намаки ошӣ.', comp:'Намак.', indic:'Барои таом.' },
+    { id:'p26', cat:'b1', emoji:'🥘', img:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=300&q=80', tg:'Приправа барои палав 150г', ru:'Приправа для плова 150г', en:'Pilaf Spices 150g', w:'150 г', price:10, oldPrice:0, desc:'Адвиёти палав.', comp:'Адвиёт.', indic:'Барои палав.' },
+    { id:'p27', cat:'b2', emoji:'🥫', img:'https://images.unsplash.com/photo-1582284540020-8acbe03f4924?auto=format&fit=crop&w=300&q=80', tg:'Томатни паста Plurha', ru:'Томатная паста Plurha', en:'Plurha Tomato Paste', w:'1 дона', price:22, oldPrice:0, desc:'Пастаи помидор.', comp:'Помидор.', indic:'Барои таом.' },
+    { id:'p28', cat:'sw', emoji:'🍦', img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80', tg:'Крем Шефдукат 1литр', ru:'Крем Шефдукат 1л', en:'Chefducat Cream 1L', w:'1 л', price:40, oldPrice:0, desc:'Креми ширӣ.', comp:'Шир, шакар.', indic:'Барои ширинӣ.' },
+    { id:'p29', cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1585671963253-1e1c4e0b3c9a?auto=format&fit=crop&w=300&q=80', tg:'Фери Рамил 1кг', ru:'Фейри Рамил 1кг', en:'Fairy Ramiel 1kg', w:'1 кг', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+    { id:'p30', cat:'sw', emoji:'🍪', img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80', tg:'Печен Лайко 2кг', ru:'Печенье Лайко 2кг', en:'Laiko Cookies 2kg', w:'2 кг', price:40, oldPrice:0, desc:'Печени болаззат.', comp:'Орд, шакар.', indic:'Барои чой.' },
+    { id:'p31', cat:'sw', emoji:'🍬', img:'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=300&q=80', tg:'Понда 1кг', ru:'Понда 1кг', en:'Ponda Candy 1kg', w:'1 кг', price:55, oldPrice:0, desc:'Конфети болаззат.', comp:'Шакар, шоколад.', indic:'Барои чой.' },
+    { id:'p32', cat:'sw', emoji:'🍬', img:'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=300&q=80', tg:'Уско 2кг', ru:'Уско 2кг', en:'Usko Candy 2kg', w:'2 кг', price:25, oldPrice:0, desc:'Конфети болаззат.', comp:'Шакар.', indic:'Барои чой.' },
+    { id:'p33', cat:'sw', emoji:'🍫', img:'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80', tg:'Шакалод Френси', ru:'Шоколад Френси', en:'Frenzy Chocolate', w:'1 дона', price:50, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
+    { id:'p34', cat:'sw', emoji:'🍫', img:'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80', tg:'Шакалод Кракант', ru:'Шоколад Кракант', en:'Cracant Chocolate', w:'1 дона', price:55, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
+    { id:'p35', cat:'ch', emoji:'🧺', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Степ', ru:'Степ (Порошок)', en:'Step Powder', w:'1 дона', price:65, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p36', cat:'sw', emoji:'🍫', img:'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80', tg:'Каровка', ru:'Коровка', en:'Korovka', w:'1 дона', price:35, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шир.', indic:'Барои нӯшокиҳо.' },
+    { id:'p37', cat:'sw', emoji:'🍫', img:'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80', tg:'Шакалод Долар', ru:'Шоколад Доллар', en:'Dollar Chocolate', w:'1 дона', price:50, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
+    { id:'p38', cat:'sw', emoji:'🥔', img:'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300&q=80', tg:'Чипа', ru:'Чипсы', en:'Chips', w:'1 дона', price:15, oldPrice:0, desc:'Чипсҳои болаззат.', comp:'Картошка, равған.', indic:'Барои истеъмол.' },
+    { id:'p39', cat:'b1', emoji:'🫛', img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80', tg:'Гарошек', ru:'Горошек', en:'Peas', w:'1 дона', price:15, oldPrice:0, desc:'Нахӯди консервӣ.', comp:'Нахӯд.', indic:'Барои салат.' },
+    { id:'p40', cat:'b1', emoji:'🌽', img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80', tg:'Кукуруз', ru:'Кукуруза', en:'Corn', w:'1 дона', price:15, oldPrice:0, desc:'Ҷуворимаккаи консервӣ.', comp:'Ҷуворимакка.', indic:'Барои салат.' },
+    { id:'p41', cat:'ch', emoji:'🧼', img:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=300&q=80', tg:'Собуни Раял', ru:'Мыло Раял', en:'Royal Soap', w:'1 дона', price:8, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p42', cat:'ch', emoji:'🧼', img:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=300&q=80', tg:'Собуни Крис', ru:'Мыло Крис', en:'Chris Soap', w:'1 дона', price:8, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p43', cat:'ch', emoji:'🧼', img:'', tg:'Собуни Дуру', ru:'Мыло Дуру', en:'Duru Soap', w:'1 дона', price:10, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p44', cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1585671963253-1e1c4e0b3c9a?auto=format&fit=crop&w=300&q=80', tg:'Фери Хот Пус Автомат', ru:'Фейри Хот Пус Автомат', en:'Fairy Hot Plus Auto', w:'1 дона', price:20, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+    { id:'p45', cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1585671963253-1e1c4e0b3c9a?auto=format&fit=crop&w=300&q=80', tg:'Фери Аве', ru:'Фейри Аве', en:'Fairy Ave', w:'1 дона', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+    { id:'p46', cat:'ch', emoji:'🧴', img:'', tg:'Фери Файз', ru:'Фейри Файз', en:'Fairy Faiz', w:'1 дона', price:20, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' }
+];
+
+
+const byId = id => PRODUCTS.find(p => p.id === id);
 
 let state={cart:load(LS.cart,{}),favs:load(LS.favs,[]),theme:localStorage.getItem(LS.theme)||'light',lang:localStorage.getItem(LS.lang)||'tg',profile:load(LS.profile,{name:'',phone:'',address:'',avatar:''}),page:'home',cat:'all',q:''};
 let sortBy='def',fromPop=false;
