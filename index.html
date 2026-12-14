@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1f9d55">
 <title>JAIHUN MARKET</title>
-<link rel="icon" href="oo.jpg" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="oo.jpg">
+<link rel="icon" href="oo.png" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="oo.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JAIHUN MARKET">
@@ -46,24 +46,72 @@ main::-webkit-scrollbar{display:none}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
 .section-title h2{font-size:18px;font-weight:800}
 .section-title a{font-size:13px;color:var(--primary);font-weight:700;cursor:pointer;text-decoration:none}
-.banner-slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+
+/* БАННЕР */
+.banner-slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 6px;margin:0 -2px}
 .banner-slider::-webkit-scrollbar{display:none}
-.banner{min-width:100%;scroll-snap-align:start;overflow:hidden;position:relative}
-.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
-.category-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
-.category-item:active{transform:scale(.95)}
-.category-icon{width:56px;height:56px;background:var(--bg-card);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-size:24px}
-.category-item span{font-size:11px;text-align:center;font-weight:700}
+.banner{min-width:100%;scroll-snap-align:start;overflow:hidden;position:relative;border-radius:22px;background:var(--bg-card);box-shadow:0 10px 25px -5px rgba(18,50,30,.12),0 4px 10px -4px rgba(18,50,30,.06);border:1px solid var(--border);cursor:pointer;padding:0;height:172px;display:block}
+.banner img{width:100%;height:100%;display:block;border-radius:22px;object-fit:cover;object-position:center;user-select:none;pointer-events:none}
+.banner:active{transform:scale(.985)}
+.dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:10px;background:var(--border);transition:all .3s ease}
+.dots i.on{width:24px;background:linear-gradient(90deg,var(--primary),var(--primary-light))}
+
+/* ===== КАТЕГОРИИ: ЕДИНАЯ ПРЕМИАЛЬНАЯ ЗЕЛЁНО-БЕЛАЯ 3D-СТИЛИСТИКА ===== */
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;margin-top:12px}
+.category-item{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:4px 2px;border-radius:14px;transition:transform .15s}
+.category-item:active{transform:scale(.94)}
+.category-icon{
+  width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255,255,255,.98), rgba(255,255,255,0) 42%),
+    linear-gradient(145deg,#F7FFF9 0%,#E3F8EC 48%,#C9EFD9 100%);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.96),
+    inset 0 -3px 6px rgba(20,110,60,.08),
+    0 9px 18px -7px rgba(20,110,60,.32),
+    0 2px 6px rgba(20,110,60,.10);
+  transition:transform .2s,box-shadow .2s;
+}
+.category-icon:before{content:"";position:absolute;inset:1px;border-radius:17px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 46%);pointer-events:none;z-index:0}
+.category-item:active .category-icon{transform:scale(.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 10px -4px rgba(20,110,60,.28)}
+.category-icon svg{width:38px;height:38px;display:block;position:relative;z-index:1;filter:drop-shadow(0 3px 4px rgba(20,90,50,.18))}
+.category-item span{font-size:11px;text-align:center;font-weight:700;line-height:1.25;color:var(--text-main);min-height:26px}
+.cat-b1,.cat-b2,.cat-g1,.cat-mk,.cat-sw,.cat-ch{
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255,255,255,.98), rgba(255,255,255,0) 42%),
+    linear-gradient(145deg,#F7FFF9 0%,#E3F8EC 48%,#C9EFD9 100%);
+}
+[data-theme=dark] .category-icon{
+  background:
+    radial-gradient(circle at 30% 18%, rgba(88,190,130,.32), rgba(88,190,130,0) 46%),
+    linear-gradient(145deg,#1C3B2A 0%,#143023 55%,#0F251A 100%);
+  border-color:rgba(255,255,255,.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 -3px 8px rgba(0,0,0,.22),
+    0 8px 18px -7px rgba(0,0,0,.55);
+}
+[data-theme=dark] .cat-b1,[data-theme=dark] .cat-b2,[data-theme=dark] .cat-g1,[data-theme=dark] .cat-mk,[data-theme=dark] .cat-sw,[data-theme=dark] .cat-ch{
+  background:
+    radial-gradient(circle at 30% 18%, rgba(88,190,130,.32), rgba(88,190,130,0) 46%),
+    linear-gradient(145deg,#1C3B2A 0%,#143023 55%,#0F251A 100%);
+}
+
+/* КАРТОЧКИ ТОВАРОВ */
 .product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.product-card{background:var(--bg-card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;cursor:pointer}
+.product-card{background:var(--bg-card);border-radius:18px;padding:10px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;cursor:pointer;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
 .product-card:active{transform:scale(.98)}
-.product-img-container{width:100%;height:120px;border-radius:var(--radius-sm);background:var(--bg-body);display:flex;align-items:center;justify-content:center;margin-bottom:8px;overflow:hidden}
-.product-img{width:100%;height:100%;object-fit:cover}
-.product-img.emoji{font-size:50px;display:flex;align-items:center;justify-content:center}
-.fav-btn{position:absolute;top:18px;right:18px;background:var(--bg-card);border:none;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.1);color:var(--text-muted);z-index:2}
+.product-img-container{width:100%;aspect-ratio:4/5;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden;padding:6px;border:1px solid var(--border)}
+[data-theme=dark] .product-img-container{background:#f7faf8}
+.product-img{width:100%;height:100%;object-fit:contain;display:block}
+.product-img.emoji{font-size:64px;display:flex;align-items:center;justify-content:center}
+.fav-btn{position:absolute;top:16px;right:16px;background:var(--bg-card);border:none;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);color:var(--text-muted);z-index:2}
 .fav-btn.active{color:var(--danger)}
 .fav-btn svg{width:16px;height:16px}
-.disc-badge{position:absolute;top:8px;left:8px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;z-index:2}
+.disc-badge{position:absolute;top:14px;left:14px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;z-index:2}
 .product-price{font-weight:800;font-size:15px;color:var(--primary);margin-top:4px}
 .product-price s{font-size:12px;color:var(--text-muted);margin-left:4px;font-weight:600}
 .product-name{font-size:13px;font-weight:700;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:36px;line-height:1.3}
@@ -74,6 +122,7 @@ main::-webkit-scrollbar{display:none}
 .stepper{display:flex;align-items:center;justify-content:space-between;background:var(--primary);color:#fff;border-radius:var(--radius-sm);padding:3px}
 .stepper button{width:34px;height:30px;border:0;border-radius:9px;background:rgba(255,255,255,.2);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 .stepper b{font-size:14px}
+
 .catalog-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
 .catalog-tabs::-webkit-scrollbar{display:none}
 .tab-btn{white-space:nowrap;background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
@@ -81,7 +130,9 @@ main::-webkit-scrollbar{display:none}
 .filter-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--text-muted)}
 #sort-sel{border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);border-radius:10px;padding:6px 8px;font-size:12px;font-weight:700;outline:none}
 .empty-msg{grid-column:span 2;text-align:center;color:var(--text-muted);padding:30px;font-weight:700}
-.detail-img{width:100%;height:250px;object-fit:cover;background:var(--bg-card);border-radius:var(--radius);margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:100px}
+
+.detail-img{width:100%;height:360px;object-fit:contain;background:#fff;border-radius:var(--radius);margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:100px;padding:12px;border:1px solid var(--border)}
+[data-theme=dark] .detail-img{background:#f7faf8}
 .detail-title{font-size:22px;font-weight:800;margin-bottom:4px}
 .detail-sub{font-size:13px;color:var(--text-muted);margin-bottom:12px;font-weight:600}
 .detail-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
@@ -94,8 +145,10 @@ main::-webkit-scrollbar{display:none}
 .detail-actions .stepper button{height:40px}
 .detail-actions .icon-btn{width:48px;height:48px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border)}
 .dfav.active{color:var(--danger)}
+
 .cart-item{display:flex;gap:12px;background:var(--bg-card);padding:12px;border-radius:var(--radius);margin-bottom:12px;box-shadow:var(--shadow)}
-.cart-item-img{width:60px;height:60px;object-fit:cover;border-radius:var(--radius-sm);background:var(--bg-body);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.cart-item-img{width:64px;height:64px;object-fit:contain;border-radius:var(--radius-sm);background:#fff;padding:4px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+[data-theme=dark] .cart-item-img{background:#f7faf8}
 .cart-item-info{flex:1}
 .cart-item-title{font-size:14px;font-weight:700;margin-bottom:4px}
 .cart-item-price{font-size:15px;font-weight:800;color:var(--primary)}
@@ -190,16 +243,11 @@ nav.bottom-nav{position:fixed;bottom:0;width:100%;max-width:480px;height:calc(va
 #w-err{min-height:18px;color:var(--danger);font-size:13px;font-weight:700;margin:2px 0 10px}
 .w-btn{width:100%;padding:15px;border:0;border-radius:var(--radius-sm);background:var(--primary);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(31,157,85,.3)}
 .w-btn:active{transform:scale(.98)}
-#banner-slider{padding-bottom:0}
-.banner{height:auto;aspect-ratio:1200/215;border-radius:16px;background-color:var(--border);background-size:cover;background-position:center;cursor:pointer;padding:0}
-.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
-.dots i{width:6px;height:6px;border-radius:6px;background:var(--border);transition:all .3s}
-.dots i.on{width:18px;background:var(--primary)}
 </style>
 </head>
 <body>
 <div id="splash">
-  <div class="sp-logo"><img src="oo.jpg" alt="" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%231f9d55\'/><text x=\'50\' y=\'70\' font-size=\'62\' font-weight=\'bold\' fill=\'white\' text-anchor=\'middle\' font-family=\'sans-serif\'>J</text></svg>'"></div>
+  <div class="sp-logo"><img src="oo.png" alt="" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%231f9d55\'/><text x=\'50\' y=\'70\' font-size=\'62\' font-weight=\'bold\' fill=\'white\' text-anchor=\'middle\' font-family=\'sans-serif\'>J</text></svg>'"></div>
   <div class="sp-name">JAIHUN MARKET</div>
   <div class="sp-sub">Чайхун маркет</div>
   <div class="sp-bar"><i></i></div>
@@ -208,7 +256,7 @@ nav.bottom-nav{position:fixed;bottom:0;width:100%;max-width:480px;height:calc(va
 <header>
   <div class="header-top">
     <div class="logo-container" onclick="go('home')">
-      <img src="oo.jpg" alt="Logo" class="logo-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' rx=\'20\' fill=\'%231f9d55\'/><text x=\'50\' y=\'68\' font-size=\'60\' font-weight=\'bold\' fill=\'white\' text-anchor=\'middle\' font-family=\'sans-serif\'>J</text></svg>'">
+      <img src="oo.png" alt="Logo" class="logo-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' rx=\'20\' fill=\'%231f9d55\'/><text x=\'50\' y=\'68\' font-size=\'60\' font-weight=\'bold\' fill=\'white\' text-anchor=\'middle\' font-family=\'sans-serif\'>J</text></svg>'">
       <div class="logo-text">JAIHUN MARKET<span>Чайхун маркет</span></div>
     </div>
     <div class="header-actions">
@@ -233,13 +281,9 @@ nav.bottom-nav{position:fixed;bottom:0;width:100%;max-width:480px;height:calc(va
     <div class="dots" id="banner-dots"></div>
     <div class="section-title"><h2 data-t="cats"></h2></div>
     <div class="categories-grid" id="home-categories"></div>
-    <div id="recent-wrap"></div>
-    <div class="section-title"><h2 data-t="pop"></h2><a onclick="go('catalog')" data-t="all"></a></div>
-    <div class="product-grid" id="popular-products"></div>
-    <div id="disc-wrap">
-      <div class="section-title"><h2 data-t="disc"></h2><a onclick="go('catalog')" data-t="all"></a></div>
-      <div class="product-grid" id="discount-products"></div>
-    </div>
+    <div class="section-title"><h2 data-t="products"></h2></div>
+    <div class="product-grid" id="home-feed"></div>
+    <div id="home-sentinel" style="height:1px"></div>
   </div>
 
   <div id="page-catalog" class="page">
@@ -348,26 +392,21 @@ nav.bottom-nav{position:fixed;bottom:0;width:100%;max-width:480px;height:calc(va
 
 <script>
 const CUR='с.',FREE=200,FEE=15,WA_PHONE='992971220800',SUPPORT='+992971220800';
-const LS={lang:'jm_lang',cart:'jm_cart',favs:'jm_favs',theme:'jm_theme',profile:'jm_profile',orders:'jm_orders',recent:'jm_recent',onb:'jm_onb'};
+const LS={lang:'jm_lang',cart:'jm_cart',favs:'jm_favs',theme:'jm_theme',profile:'jm_profile',orders:'jm_orders',onb:'jm_onb'};
 const START=Date.now();
 
-/* ====== БАННЕРЫ: только картинки, без текста ======
-   img  — имя файла рядом с index.html или ссылка https://...
-          Размер: 1200×215 px (формат 5.6:1), JPG/WebP до 150 КБ.
-   link — куда ведёт нажатие: 'catalog', id категории (b1,b2,g1,mk,sw,ch) или '' (никуда).
-   Ещё баннер — скопируйте строку {...} и добавьте через запятую. */
 const BANNERS=[
- {img:'330.jpg',link:'catalog'},
- {img:'330.jpg',link:''}
+ {img:'350.png',link:'catalog'},
+ {img:'351.png',link:''}
 ];
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 
 const I18N={
-tg:{search:'Ҷустуҷӯи маҳсулот...',b1:'Тахфифот то 30%',b1d:'Ба ҳамаи маҳсулоти тоза',b2:'Интиқоли ройгон',b2d:'Барои фармоишҳо аз 200 с.',cats:'Категорияҳо',pop:'Маҳсулоти машҳур',disc:'Тахфифот',all:'Ҳама',cat:'Каталог',found:'мол',added:'ба сабад илова шуд',cart:'Сабад',clear:'Тоза кардан',cartEmpty:'Сабад холӣ аст',cartEmptyD:'Маҳсулотро аз каталог илова кунед',toCat:'Ба каталог',checkout:'Бақайдгирии фармоиш',name:'Номи шумо',phone:'Телефон',address:'Суроғаи интиқол',items:'Молҳо',delivery:'Интиқол',free:'Ройгон',total:'Ҳамагӣ',fav:'Дӯстдошта',favEmpty:'Дар дӯстдошта холӣ аст',favEmptyD:'Маҳсулотро илова кунед, то гум накунед',home:'Асосӣ',profile:'Профил',guest:'Меҳмон',noPhone:'Телефон нишон дода нашудааст',theme:'Мавзӯи торик',langName:'Забон: Тоҷикӣ',clearData:'Тоза кардани маълумот',myOrders:'Фармоишҳои ман',addr:'Суроғаҳои интиқол',support:'Хадамоти дастгирӣ',about:'Дар бораи барнома',inStock:'Дар анбор ҳаст',orderMsg:'Барои тасдиқи фармоиш ба менеҷер нависед.',newName:'Номи нав',newAddr:'Суроғаи нав',save:'Сабт кардан',cancel:'Бекор кардан',noOrders:'Шумо ҳоло фармоиш надоред.',aboutText:'JAIHUN MARKET - мағозаи интернетии маҳсулоти озуқаворӣ. Версияи 2.0',call:'Занг задан',sortDef:'Одатӣ',asc:'Арзонтар',desc:'Гаронтар',az:'Аз рӯи ном',similar:'Маҳсулоти монанд',recent:'Дидаед',none:'Чизе ёфт нашуд',left:'То интиқоли ройгон: {n}',freeOk:'Интиқол ройгон аст!',badPhone:'Рақами телефонро ворид кунед',sent:'Фармоиш фиристода шуд',copied:'Истинод нусха шуд',saved:'Сабт шуд',confirm:'Тоза кардани ҳамаи маълумот?',pcs:'дона',about2:'Дар бораи маҳсулот',welcome:'Хуш омадед!',welcomeD:'Барои интиқоли зуд маълумоти худро ворид кунед. Онро як бор пур мекунед.',cont:'Идома додан',reqName:'Номро ворид кунед',reqAddr:'Суроғаро ворид кунед'},
-ru:{search:'Поиск товаров...',b1:'Скидки до 30%',b1d:'На все свежие продукты',b2:'Бесплатная доставка',b2d:'При заказе от 200 с.',cats:'Категории',pop:'Популярные товары',disc:'Акции и скидки',all:'Все',cat:'Каталог',found:'товаров',added:'добавлен в корзину',cart:'Корзина',clear:'Очистить',cartEmpty:'Корзина пуста',cartEmptyD:'Добавьте товары из каталога',toCat:'В каталог',checkout:'Оформление заказа',name:'Ваше имя',phone:'Телефон',address:'Адрес доставки',items:'Товары',delivery:'Доставка',free:'Бесплатно',total:'Итого',fav:'Избранное',favEmpty:'В избранном пусто',favEmptyD:'Добавляйте товары, чтобы не потерять их',home:'Главная',profile:'Профиль',guest:'Гость',noPhone:'Телефон не указан',theme:'Тёмная тема',langName:'Язык: Русский',clearData:'Очистить данные',myOrders:'Мои заказы',addr:'Адрес доставки',support:'Служба поддержки',about:'О приложении',inStock:'В наличии',orderMsg:'Напишите менеджеру для подтверждения заказа.',newName:'Новое имя',newAddr:'Новый адрес',save:'Сохранить',cancel:'Отмена',noOrders:'У вас пока нет заказов.',aboutText:'JAIHUN MARKET - продуктовый интернет-магазин. Версия 2.0',call:'Позвонить',sortDef:'По умолчанию',asc:'Дешевле',desc:'Дороже',az:'По названию',similar:'Похожие товары',recent:'Вы смотрели',none:'Ничего не найдено',left:'До бесплатной доставки: {n}',freeOk:'Доставка бесплатная!',badPhone:'Введите номер телефона',sent:'Заказ отправлен',copied:'Ссылка скопирована',saved:'Сохранено',confirm:'Очистить все данные?',pcs:'шт',about2:'О товаре',welcome:'Добро пожаловать!',welcomeD:'Укажите свои данные для быстрой доставки. Это нужно сделать один раз.',cont:'Продолжить',reqName:'Введите имя',reqAddr:'Введите адрес доставки'},
-en:{search:'Search products...',b1:'Up to 30% OFF',b1d:'On all fresh products',b2:'Free Delivery',b2d:'On orders over 200 s.',cats:'Categories',pop:'Popular Products',disc:'Discounts',all:'All',cat:'Catalog',found:'items',added:'added to cart',cart:'Cart',clear:'Clear',cartEmpty:'Cart is empty',cartEmptyD:'Add products from catalog',toCat:'To Catalog',checkout:'Checkout',name:'Your Name',phone:'Phone',address:'Delivery Address',items:'Items',delivery:'Delivery',free:'Free',total:'Total',fav:'Favorites',favEmpty:'Favorites is empty',favEmptyD:'Add products to save them',home:'Home',profile:'Profile',guest:'Guest',noPhone:'Phone not specified',theme:'Dark Theme',langName:'Language: English',clearData:'Clear Data',myOrders:'My Orders',addr:'Delivery Address',support:'Support',about:'About App',inStock:'In Stock',orderMsg:'Message the manager to confirm the order.',newName:'New Name',newAddr:'New Address',save:'Save',cancel:'Cancel',noOrders:'You have no orders yet.',aboutText:'JAIHUN MARKET - grocery online store. Version 2.0',call:'Call',sortDef:'Default',asc:'Cheapest',desc:'Most expensive',az:'By name',similar:'Similar products',recent:'Recently viewed',none:'Nothing found',left:'Free delivery in: {n}',freeOk:'Delivery is free!',badPhone:'Enter your phone number',sent:'Order sent',copied:'Link copied',saved:'Saved',confirm:'Clear all data?',pcs:'pcs',about2:'About product',welcome:'Welcome!',welcomeD:'Enter your details for fast delivery. You only need to do this once.',cont:'Continue',reqName:'Enter your name',reqAddr:'Enter your delivery address'}
+tg:{search:'Ҷустуҷӯи маҳсулот...',cats:'Категорияҳо',products:'Маҳсулот',all:'Ҳама',cat:'Каталог',found:'мол',added:'ба сабад илова шуд',cart:'Сабад',clear:'Тоза кардан',cartEmpty:'Сабад холӣ аст',cartEmptyD:'Маҳсулотро аз каталог илова кунед',toCat:'Ба каталог',checkout:'Бақайдгирии фармоиш',name:'Номи шумо',phone:'Телефон',address:'Суроғаи интиқол',items:'Молҳо',delivery:'Интиқол',free:'Ройгон',total:'Ҳамагӣ',fav:'Дӯстдошта',favEmpty:'Дар дӯстдошта холӣ аст',favEmptyD:'Маҳсулотро илова кунед, то гум накунед',home:'Асосӣ',profile:'Профил',guest:'Меҳмон',noPhone:'Телефон нишон дода нашудааст',theme:'Мавзӯи торик',langName:'Забон: Тоҷикӣ',clearData:'Тоза кардани маълумот',myOrders:'Фармоишҳои ман',addr:'Суроғаҳои интиқол',support:'Хадамоти дастгирӣ',about:'Дар бораи барнома',inStock:'Дар анбор ҳаст',orderMsg:'Барои тасдиқи фармоиш ба менеҷер нависед.',newName:'Номи нав',newAddr:'Суроғаи нав',save:'Сабт кардан',cancel:'Бекор кардан',noOrders:'Шумо ҳоло фармоиш надоред.',aboutText:'JAIHUN MARKET - мағозаи интернетии маҳсулоти озуқаворӣ. Версияи 2.0',call:'Занг задан',sortDef:'Одатӣ',asc:'Арзонтар',desc:'Гаронтар',az:'Аз рӯи ном',similar:'Маҳсулоти монанд',none:'Чизе ёфт нашуд',left:'То интиқоли ройгон: {n}',freeOk:'Интиқол ройгон аст!',badPhone:'Рақами телефонро ворид кунед',sent:'Фармоиш фиристода шуд',copied:'Истинод нусха шуд',saved:'Сабт шуд',confirm:'Тоза кардани ҳамаи маълумот?',pcs:'дона',welcome:'Хуш омадед!',welcomeD:'Барои интиқоли зуд маълумоти худро ворид кунед. Онро як бор пур мекунед.',cont:'Идома додан',reqName:'Номро ворид кунед',reqAddr:'Суроғаро ворид кунед'},
+ru:{search:'Поиск товаров...',cats:'Категории',products:'Товары',all:'Все',cat:'Каталог',found:'товаров',added:'добавлен в корзину',cart:'Корзина',clear:'Очистить',cartEmpty:'Корзина пуста',cartEmptyD:'Добавьте товары из каталога',toCat:'В каталог',checkout:'Оформление заказа',name:'Ваше имя',phone:'Телефон',address:'Адрес доставки',items:'Товары',delivery:'Доставка',free:'Бесплатно',total:'Итого',fav:'Избранное',favEmpty:'В избранном пусто',favEmptyD:'Добавляйте товары, чтобы не потерять их',home:'Главная',profile:'Профиль',guest:'Гость',noPhone:'Телефон не указан',theme:'Тёмная тема',langName:'Язык: Русский',clearData:'Очистить данные',myOrders:'Мои заказы',addr:'Адрес доставки',support:'Служба поддержки',about:'О приложении',inStock:'В наличии',orderMsg:'Напишите менеджеру для подтверждения заказа.',newName:'Новое имя',newAddr:'Новый адрес',save:'Сохранить',cancel:'Отмена',noOrders:'У вас пока нет заказов.',aboutText:'JAIHUN MARKET - продуктовый интернет-магазин. Версия 2.0',call:'Позвонить',sortDef:'По умолчанию',asc:'Дешевле',desc:'Дороже',az:'По названию',similar:'Похожие товары',none:'Ничего не найдено',left:'До бесплатной доставки: {n}',freeOk:'Доставка бесплатная!',badPhone:'Введите номер телефона',sent:'Заказ отправлен',copied:'Ссылка скопирована',saved:'Сохранено',confirm:'Очистить все данные?',pcs:'шт',welcome:'Добро пожаловать!',welcomeD:'Укажите свои данные для быстрой доставки. Это нужно сделать один раз.',cont:'Продолжить',reqName:'Введите имя',reqAddr:'Введите адрес доставки'},
+en:{search:'Search products...',cats:'Categories',products:'Products',all:'All',cat:'Catalog',found:'items',added:'added to cart',cart:'Cart',clear:'Clear',cartEmpty:'Cart is empty',cartEmptyD:'Add products from catalog',toCat:'To Catalog',checkout:'Checkout',name:'Your Name',phone:'Phone',address:'Delivery Address',items:'Items',delivery:'Delivery',free:'Free',total:'Total',fav:'Favorites',favEmpty:'Favorites is empty',favEmptyD:'Add products to save them',home:'Home',profile:'Profile',guest:'Guest',noPhone:'Phone not specified',theme:'Dark Theme',langName:'Language: English',clearData:'Clear Data',myOrders:'My Orders',addr:'Delivery Address',support:'Support',about:'About App',inStock:'In Stock',orderMsg:'Message the manager to confirm the order.',newName:'New Name',newAddr:'New Address',save:'Save',cancel:'Cancel',noOrders:'You have no orders yet.',aboutText:'JAIHUN MARKET - grocery online store. Version 2.0',call:'Call',sortDef:'Default',asc:'Cheapest',desc:'Most expensive',az:'By name',similar:'Similar products',none:'Nothing found',left:'Free delivery in: {n}',freeOk:'Delivery is free!',badPhone:'Enter your phone number',sent:'Order sent',copied:'Link copied',saved:'Saved',confirm:'Clear all data?',pcs:'pcs',welcome:'Welcome!',welcomeD:'Enter your details for fast delivery. You only need to do this once.',cont:'Continue',reqName:'Enter your name',reqAddr:'Enter your delivery address'}
 };
 const CATS = [
     { id:'all', emoji:'🛍️', tg:'Ҳама', ru:'Все', en:'All' },
@@ -379,70 +418,167 @@ const CATS = [
     { id:'ch',  emoji:'🧴', tg:'Химияи маишӣ', ru:'Бытовая химия', en:'Household' }
 ];
 
+/* ===== НОВЫЕ ПРЕМИАЛЬНЫЕ 3D-ИКОНКИ В ЕДИНОЙ ЗЕЛЁНО-БЕЛОЙ ПАЛИТРЕ ===== */
+const CAT_ICONS = {
+  b1:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="b1Body" x1="15" y1="12" x2="33" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EAF8EF"/><stop offset="1" stop-color="#C9EFD8"/></linearGradient>
+      <linearGradient id="b1Band" x1="14" y1="23" x2="34" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#35C477"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="41.5" rx="12" ry="3" fill="#1F9D55" opacity=".16"/>
+    <path d="M15.5 19c.8-4.3 4.1-7 8.5-7s7.7 2.7 8.5 7l1.7 15.5c.3 2.8-2.7 5.5-10.2 5.5s-10.5-2.7-10.2-5.5L15.5 19z" fill="url(#b1Body)" stroke="#1F9D55" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M19.5 12.5h9l-1.2 5.2h-6.6l-1.2-5.2z" fill="#F8FFF9" stroke="#1F9D55" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M15.5 23.5h17l1 6.8h-19l1-6.8z" fill="url(#b1Band)"/>
+    <path d="M20 27c1.5 1.4 3 1.4 4 0M25 27c1.5 1.4 3 1.4 4 0" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
+    <path d="M18 36c3.5 1.5 8.5 1.5 12 0" stroke="#1F9D55" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+    <circle cx="20" cy="33" r="1" fill="#1F9D55" opacity=".55"/><circle cx="24" cy="34.5" r="1" fill="#1F9D55" opacity=".45"/><circle cx="28" cy="33" r="1" fill="#1F9D55" opacity=".55"/>
+  </svg>`,
+  b2:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="b2Body" x1="19" y1="9" x2="30" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4FBE8"/><stop offset="1" stop-color="#DDF0B8"/></linearGradient>
+      <linearGradient id="b2Cap" x1="20" y1="7" x2="28" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#38C97A"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="b2Label" x1="17" y1="25" x2="31" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2FBF6F"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="42" rx="11" ry="3" fill="#1F9D55" opacity=".16"/>
+    <path d="M20 9h8v6l4 6.5V39c0 2.2-1.8 4-4 4h-8c-2.2 0-4-1.8-4-4V21.5L20 15V9z" fill="url(#b2Body)" stroke="#1F9D55" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="20" y="6.5" width="8" height="4.5" rx="2" fill="url(#b2Cap)" stroke="#14783F" stroke-width="1.4"/>
+    <rect x="16.5" y="25" width="15" height="10" rx="3" fill="url(#b2Label)"/>
+    <path d="M24 27.5c1.4 1.4 1.4 3.1 0 4.5-1.4-1.4-1.4-3.1 0-4.5z" fill="#FFFFFF"/>
+    <path d="M20 18.5c1.5 1 2.5 2.4 2.5 4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+  </svg>`,
+  g1:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="g1Body" x1="12" y1="15" x2="36" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EEFBF2"/><stop offset="1" stop-color="#D2F1DE"/></linearGradient>
+      <linearGradient id="g1Lid" x1="11" y1="11" x2="37" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#35C477"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="g1Label" x1="16" y1="24" x2="32" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FFF9"/><stop offset="1" stop-color="#DDF6E7"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="42" rx="12" ry="3" fill="#1F9D55" opacity=".16"/>
+    <rect x="12" y="15" width="24" height="26" rx="5" fill="url(#g1Body)" stroke="#1F9D55" stroke-width="1.8"/>
+    <rect x="10.5" y="11" width="27" height="6" rx="3" fill="url(#g1Lid)" stroke="#14783F" stroke-width="1.6"/>
+    <rect x="15" y="23" width="18" height="11" rx="2.5" fill="url(#g1Label)" stroke="#1F9D55" stroke-width="1.2"/>
+    <circle cx="24" cy="28.5" r="3.2" fill="#27B365"/>
+    <path d="M24 25.5c1.6 1 2.5 2.3 2.5 4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+    <path d="M17 37c4.5 1.2 9.5 1.2 14 0" stroke="#1F9D55" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+  </svg>`,
+  mk:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="mkBody" x1="17" y1="10" x2="31" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1FBF5"/><stop offset="1" stop-color="#D4F1E0"/></linearGradient>
+      <linearGradient id="mkCap" x1="19" y1="7" x2="29" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#38C97A"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="mkLabel" x1="16" y1="24" x2="32" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2FBF6F"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="42" rx="11" ry="3" fill="#1F9D55" opacity=".16"/>
+    <path d="M19 10h10v5l3 5v19c0 2.2-1.8 4-4 4h-8c-2.2 0-4-1.8-4-4V20l3-5v-5z" fill="url(#mkBody)" stroke="#1F9D55" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="19" y="7" width="10" height="4.5" rx="2" fill="url(#mkCap)" stroke="#14783F" stroke-width="1.4"/>
+    <rect x="16.5" y="24" width="15" height="11" rx="3" fill="url(#mkLabel)"/>
+    <path d="M24 26.5c2 1.7 3 3.4 3 5.1 0 2.1-1.4 3.4-3 3.4s-3-1.3-3-3.4c0-1.7 1-3.4 3-5.1z" fill="#FFFFFF"/>
+    <path d="M20 18.5c1.5 1 2.5 2.4 2.5 4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+  </svg>`,
+  sw:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="swWrap" x1="12" y1="14" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#35C477"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="swBar" x1="17" y1="17" x2="31" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#A86B45"/><stop offset="1" stop-color="#6F4228"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="41.5" rx="12" ry="3" fill="#1F9D55" opacity=".16"/>
+    <rect x="12" y="14" width="24" height="22" rx="5" fill="url(#swWrap)" stroke="#14783F" stroke-width="1.8"/>
+    <path d="M12 20h24M12 30h24" stroke="#FFFFFF" stroke-width="1.5" opacity=".55"/>
+    <rect x="17" y="17.5" width="14" height="15" rx="2" fill="url(#swBar)" stroke="#5B3A24" stroke-width="1.2"/>
+    <path d="M22 17.5v15M27 17.5v15M17 22.5h14M17 27.5h14" stroke="#5B3A24" stroke-width="1" opacity=".5"/>
+    <path d="M15 17.5c1.5.8 3 .8 4.5 0" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  </svg>`,
+  ch:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="chBody" x1="18" y1="11" x2="30" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EEFBF4"/><stop offset="1" stop-color="#CFEFE0"/></linearGradient>
+      <linearGradient id="chCap" x1="18" y1="11" x2="30" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#38C97A"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="chLabel" x1="16" y1="26" x2="32" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#2FBF6F"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="42" rx="11" ry="3" fill="#1F9D55" opacity=".16"/>
+    <path d="M18 15h12v5l3 6v14c0 2.2-1.8 4-4 4H19c-2.2 0-4-1.8-4-4V26l3-6v-5z" fill="url(#chBody)" stroke="#1F9D55" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="18" y="11" width="12" height="4.5" rx="2" fill="url(#chCap)" stroke="#14783F" stroke-width="1.4"/>
+    <path d="M16.5 27h15v9c0 1.8-1.2 3-3 3h-9c-1.8 0-3-1.2-3-3v-9z" fill="url(#chLabel)"/>
+    <circle cx="21" cy="31" r="2" fill="#FFFFFF" opacity=".9"/><circle cx="27" cy="30" r="1.4" fill="#FFFFFF" opacity=".9"/><circle cx="25" cy="34" r="1.6" fill="#FFFFFF" opacity=".8"/>
+    <circle cx="34" cy="18" r="2.2" fill="#FFFFFF" stroke="#1F9D55" stroke-width="1.1" opacity=".9"/>
+    <circle cx="37" cy="24" r="1.4" fill="#FFFFFF" stroke="#1F9D55" stroke-width="1" opacity=".8"/>
+  </svg>`,
+  all:`<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/></svg>`
+};
+
 const PRODUCTS = [
-    { id:'p1',  cat:'b2', emoji:'🛢️', img:'22.jpeg', tg:'Равғани Золотая корона 10л', ru:'Масло Золотая корона 10л', en:'Golden Crown Oil 10L', w:'10 л', price:170, oldPrice:0, desc:'Равғани офтобпараст барои пухтупаз.', comp:'Равғани офтобпараст.', indic:'Барои пухтани таомҳо.' },
-    { id:'p2',  cat:'b2', emoji:'🛢️', img:'25.jpeg', tg:'Равғани Золотая корона 5л', ru:'Масло Золотая корона 5л', en:'Golden Crown Oil 5L', w:'5 л', price:80, oldPrice:0, desc:'Равғани офтобпараст.', comp:'Равғани офтобпараст.', indic:'Барои пухтупаз.' },
-    { id:'p3',  cat:'b2', emoji:'🌻', img:'26.png', tg:'Равғани семечка 1л', ru:'Масло семечка 1л', en:'Sunflower Oil 1L', w:'1 л', price:33, oldPrice:0, desc:'Равғани тозаи офтобпараст.', comp:'Равғани офтобпараст.', indic:'Барои пухтупаз.' },
-    { id:'p4',  cat:'g1', emoji:'🥫', img:'23.jpeg', tg:'Майнез 1', ru:'Майонез 1', en:'Mayonnaise 1', w:'1 дона', price:33, oldPrice:0, desc:'Майонези болаззат.', comp:'Равған, тухм, сирко.', indic:'Барои салатҳо.' },
-    { id:'p5',  cat:'g1', emoji:'🥫', img:'27.jpeg', tg:'Майнез 2', ru:'Майонез 2', en:'Mayonnaise 2', w:'1 дона', price:33, oldPrice:0, desc:'Майонези болаззат.', comp:'Равған, тухм, сирко.', indic:'Барои салатҳо.' },
+    { id:'p1',  cat:'b2', emoji:'🛢️', img:'22.jpg', tg:'Равғани Золотая корона 10л', ru:'Масло Золотая корона 10л', en:'Golden Crown Oil 10L', w:'10 л', price:170, oldPrice:0, desc:'Равғани офтобпараст барои пухтупаз.', comp:'Равғани офтобпараст.', indic:'Барои пухтани таомҳо.' },
+    { id:'p4',  cat:'g1', emoji:'🥫', img:'23.jpg', tg:'Майнез (банка)', ru:'Майонез (банка)', en:'Mayonnaise Jar', w:'1 дона', price:33, oldPrice:0, desc:'Майонези болаззат.', comp:'Равған, тухм, сирко.', indic:'Барои салатҳо.' },
+    { id:'p22', cat:'g1', emoji:'🍵', img:'24.jpg', tg:'Чой Кок 200г', ru:'Чай Кок 200г', en:'Kok Tea 200g', w:'200 г', price:10, oldPrice:0, desc:'Чойи хушбӯй.', comp:'Барги чой.', indic:'Барои нӯшидан.' },
+    { id:'p2',  cat:'b2', emoji:'🛢️', img:'25.jpg', tg:'Равғани Золотая корона 5л', ru:'Масло Золотая корона 5л', en:'Golden Crown Oil 5L', w:'5 л', price:80, oldPrice:0, desc:'Равғани офтобпараст.', comp:'Равғани офтобпараст.', indic:'Барои пухтупаз.' },
+    { id:'p3',  cat:'b2', emoji:'🌻', img:'26.jpg', tg:'Равғани семечка 1л', ru:'Масло семечка 1л', en:'Sunflower Oil 1L', w:'1 л', price:33, oldPrice:0, desc:'Равғани тозаи офтобпараст.', comp:'Равғани офтобпараст.', indic:'Барои пухтупаз.' },
+
+    { id:'p16', cat:'b1', emoji:'🍝', img:'200.jpg', tg:'Макарон Добродея', ru:'Макароны Добродея', en:'Dobrodeya Pasta', w:'1 дона', price:10, oldPrice:0, desc:'Макарони хушк.', comp:'Орди гандум.', indic:'Барои таомҳо.' },
+    { id:'p47', cat:'g1', emoji:'🥫', img:'201.jpg', tg:'Майнези Провансаль (сатил)', ru:'Майонез Провансаль (ведро)', en:'Provence Mayo Bucket', w:'1 кг', price:35, oldPrice:0, desc:'Майонези сатилӣ.', comp:'Равған, тухм, сирко.', indic:'Барои салатҳо.' },
+    { id:'p43', cat:'ch', emoji:'🧼', img:'202.jpg', tg:'Собуни Дуру', ru:'Мыло Дуру', en:'Duru Soap', w:'1 дона', price:10, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p41', cat:'ch', emoji:'🧼', img:'203.jpg', tg:'Собуни Раял', ru:'Мыло Раял', en:'Royal Soap', w:'1 дона', price:8, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p40', cat:'b1', emoji:'🌽', img:'204.jpg', tg:'Кукуруз', ru:'Кукуруза', en:'Corn', w:'1 дона', price:15, oldPrice:0, desc:'Ҷуворимаккаи консервӣ.', comp:'Ҷуворимакка.', indic:'Барои салат.' },
+    { id:'p39', cat:'b1', emoji:'🫛', img:'205.jpg', tg:'Гарошек', ru:'Горошек', en:'Peas', w:'1 дона', price:15, oldPrice:0, desc:'Нахӯди консервӣ.', comp:'Нахӯд.', indic:'Барои салат.' },
+    { id:'p48', cat:'ch', emoji:'🧼', img:'206.jpg', tg:'Собуни маишӣ', ru:'Мыло хозяйственное', en:'Laundry Soap', w:'1 дона', price:7, oldPrice:0, desc:'Собуни маишӣ.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p49', cat:'ch', emoji:'🧼', img:'207.jpg', tg:'Собуни зард', ru:'Мыло жёлтое', en:'Yellow Soap', w:'1 дона', price:7, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p50', cat:'ch', emoji:'🧺', img:'208.jpg', tg:'Парашоки Home Plus', ru:'Порошок Home Plus', en:'Home Plus Powder', w:'1 дона', price:55, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p51', cat:'g1', emoji:'🥫', img:'209.jpg', tg:'Майнези Здорово', ru:'Майонез Здорово', en:'Zdorovo Mayo', w:'1 дона', price:30, oldPrice:0, desc:'Майонези сатилӣ.', comp:'Равған, тухм, сирко.', indic:'Барои салатҳо.' },
+    { id:'p52', cat:'b2', emoji:'🍶', img:'210.jpg', tg:'Сирко / Соус', ru:'Уксус / Соус', en:'Vinegar / Sauce', w:'1 дона', price:15, oldPrice:0, desc:'Сирикои хӯрокворӣ.', comp:'Сирко, об.', indic:'Барои таомҳо.' },
+    { id:'p10', cat:'ch', emoji:'🧼', img:'211.jpg', tg:'Собуни Завка', ru:'Мыло Завка', en:'Zavka Soap', w:'1 дона', price:6, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p53', cat:'ch', emoji:'🧼', img:'212.jpg', tg:'Собуни сабз', ru:'Мыло зелёное', en:'Green Soap', w:'1 дона', price:7, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p5',  cat:'g1', emoji:'🥫', img:'213.jpg', tg:'Майнез Провансаль', ru:'Майонез Провансаль', en:'Provence Mayonnaise', w:'1 дона', price:33, oldPrice:0, desc:'Майонези болаззат.', comp:'Равған, тухм, сирко.', indic:'Барои салатҳо.' },
+    { id:'p15', cat:'b1', emoji:'🍝', img:'214.jpg', tg:'Макарон Макбул 1кг', ru:'Макароны Макбул 1кг', en:'Makbul Pasta 1kg', w:'1 кг', price:12, oldPrice:0, desc:'Макарони хушк.', comp:'Орди гандум.', indic:'Барои таомҳо.' },
+    { id:'p55', cat:'b1', emoji:'🍜', img:'215.jpg', tg:'Вермишел (гнездо)', ru:'Вермишель', en:'Vermicelli', w:'1 дона', price:10, oldPrice:0, desc:'Макарони хушк.', comp:'Орди гандум.', indic:'Барои таомҳо.' },
+    { id:'p56', cat:'mk', emoji:'🥛', img:'216.jpg', tg:'Сгушенка Топленая', ru:'Сгущёнка Топлёная', en:'Boiled Condensed Milk', w:'1 дона', price:22, oldPrice:0, desc:'Шири ғафси топленая.', comp:'Шир, шакар.', indic:'Барои ширинӣ.' },
+    { id:'p57', cat:'ch', emoji:'🧺', img:'217.jpg', tg:'Парашоки Spi', ru:'Порошок Spi', en:'Spi Powder', w:'1 дона', price:35, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p58', cat:'ch', emoji:'🧺', img:'218.jpg', tg:'Парашоки MIX 2.2кг', ru:'Порошок MIX 2.2кг', en:'MIX Powder 2.2kg', w:'2.2 кг', price:45, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p14', cat:'b1', emoji:'🥛', img:'219.jpg', tg:'Сгушенка 380г 8,5%', ru:'Сгущенка 380г 8,5%', en:'Condensed Milk 380g', w:'380 г', price:10, oldPrice:0, desc:'Шири ғафс.', comp:'Шир, шакар.', indic:'Барои ширинӣ.' },
+    { id:'p42', cat:'ch', emoji:'🧼', img:'220.jpg', tg:'Собуни Крис (2 дона)', ru:'Мыло Крис (2 шт)', en:'Kris Soap (2 pcs)', w:'2 дона', price:8, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+    { id:'p23', cat:'g1', emoji:'☕', img:'221.jpg', tg:'Кофе Жокей', ru:'Кофе Жокей', en:'Jockey Coffee', w:'1 дона', price:30, oldPrice:0, desc:'Кофеи хушбӯй.', comp:'Донаҳои кофе.', indic:'Барои нӯшидан.' },
+    { id:'p17', cat:'b1', emoji:'🍬', img:'222.jpg', tg:'Шакар / Чой', ru:'Сахар (коробка)', en:'Sugar Box', w:'1 дона', price:15, oldPrice:0, desc:'Шакар.', comp:'Шакар.', indic:'Барои чой.' },
+    { id:'p59', cat:'b1', emoji:'🍝', img:'223.jpg', tg:'Макарони Макфа', ru:'Макароны Макфа', en:'Makfa Pasta', w:'1 дона', price:14, oldPrice:0, desc:'Макарони хушк.', comp:'Орди гандум.', indic:'Барои таомҳо.' },
+    { id:'p60', cat:'b1', emoji:'🌾', img:'224.jpg', tg:'Орди Кандор', ru:'Мука Кандор', en:'Kandor Flour', w:'1 дона', price:25, oldPrice:0, desc:'Орди гандум.', comp:'Орди гандум.', indic:'Барои нон ва ширинӣ.' },
+    { id:'p61', cat:'b1', emoji:'🌾', img:'225.jpg', tg:'Орди Буона 2кг', ru:'Мука Буона 2кг', en:'Buona Flour 2kg', w:'2 кг', price:20, oldPrice:0, desc:'Орди гандум.', comp:'Орди гандум.', indic:'Барои нон ва ширинӣ.' },
+
     { id:'p6',  cat:'b2', emoji:'🍅', img:'28.jpeg', tg:'Хазар тостени 1', ru:'Хазар тостени 1', en:'Khazar Toast 1', w:'1 дона', price:37, oldPrice:0, desc:'Соуси болаззат.', comp:'Помидор, адвиёт.', indic:'Барои гӯшт ва нон.' },
     { id:'p7',  cat:'b2', emoji:'🍅', img:'29.jpeg', tg:'Хазар тостени 2', ru:'Хазар тостени 2', en:'Khazar Toast 2', w:'1 дона', price:30, oldPrice:0, desc:'Соуси болаззат.', comp:'Помидор, адвиёт.', indic:'Барои гӯшт ва нон.' },
-    { id:'p8',  cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Гели шустушӯи Весна 2л', ru:'Гель для стирки Весна 2л', en:'Vesna Laundry Gel 2L', w:'2 л', price:33, oldPrice:0, desc:'Гели шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
-    { id:'p9',  cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Гели шустушӯи Эконом 3л', ru:'Гель для стир. Эконом 3л', en:'Economy Laundry Gel 3L', w:'3 л', price:45, oldPrice:0, desc:'Гели шустушӯии арзон.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
-    { id:'p10', cat:'ch', emoji:'🧼', img:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=300&q=80', tg:'Собуни Завка', ru:'Мыло Завка', en:'Zavka Soap', w:'1 дона', price:6, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
-    { id:'p11', cat:'ch', emoji:'🧺', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Парашок Галенуи 3кг', ru:'Порошок Галенуи 3кг', en:'Galenui Powder 3kg', w:'3 кг', price:55, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
-    { id:'p12', cat:'ch', emoji:'🧺', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Парашок Айна 450г', ru:'Порошок Айна 450г', en:'Aina Powder 450g', w:'450 г', price:12, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
-    { id:'p13', cat:'ch', emoji:'🧻', img:'https://images.unsplash.com/photo-1584305574647-0cc9ebec5f8a?auto=format&fit=crop&w=300&q=80', tg:'Салфетка 130шт', ru:'Салфетки 130шт', en:'Napkins 130pcs', w:'130 шт', price:10, oldPrice:0, desc:'Салфеткаҳои коғазӣ.', comp:'Коғаз.', indic:'Барои миз.' },
-    { id:'p14', cat:'b1', emoji:'🥛', img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80', tg:'Сгушенка 380г 8,5%', ru:'Сгущенка 380г 8,5%', en:'Condensed Milk 380g', w:'380 г', price:10, oldPrice:0, desc:'Шири ғафс.', comp:'Шир, шакар.', indic:'Барои ширинӣ.' },
-    { id:'p15', cat:'b1', emoji:'🍝', img:'https://images.unsplash.com/photo-1551462147-37885acc36f1?auto=format&fit=crop&w=300&q=80', tg:'Макарон Макбул 1кг', ru:'Макароны Макбул 1кг', en:'Makbul Pasta 1kg', w:'1 кг', price:12, oldPrice:0, desc:'Макарони хушк.', comp:'Орди гандум.', indic:'Барои таомҳо.' },
-    { id:'p16', cat:'b1', emoji:'🍝', img:'https://images.unsplash.com/photo-1551462147-37885acc36f1?auto=format&fit=crop&w=300&q=80', tg:'Макарон Добродея 400г', ru:'Макароны Добродея 400г', en:'Dobrodeya Pasta 400g', w:'400 г', price:10, oldPrice:0, desc:'Макарони хушк.', comp:'Орди гандум.', indic:'Барои таомҳо.' },
-    { id:'p17', cat:'b1', emoji:'🍬', img:'', tg:'Набот', ru:'Набот (Сахар)', en:'Rock Sugar', w:'1 кг', price:15, oldPrice:0, desc:'Наботи табиӣ.', comp:'Шакар.', indic:'Барои чой.' },
-    { id:'p18', cat:'mk', emoji:'🥛', img:'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=300&q=80', tg:'Ёгурт 95г', ru:'Йогурт 95г', en:'Yogurt 95g', w:'95 г', price:4, oldPrice:0, desc:'Ёгурти болаззат.', comp:'Шир, мева.', indic:'Барои истеъмол.' },
-    { id:'p19', cat:'sw', emoji:'🍪', img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80', tg:'Печен Зарпанд', ru:'Печенье Зарпанд', en:'Zarpand Cookies', w:'1 кг', price:40, oldPrice:0, desc:'Печени болаззат.', comp:'Орд, шакар, равған.', indic:'Барои чой.' },
-    { id:'p20', cat:'sw', emoji:'🍪', img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80', tg:'Печен Стела 100г', ru:'Печенье Стела 100г', en:'Stella Cookies 100g', w:'100 г', price:10, oldPrice:0, desc:'Печени хушк.', comp:'Орд, шакар, равған.', indic:'Барои чой.' },
-    { id:'p21', cat:'b2', emoji:'🍅', img:'https://images.unsplash.com/photo-1601312378427-8226e2df9383?auto=format&fit=crop&w=300&q=80', tg:'Кетчуп Остриц', ru:'Кетчуп Остриц', en:'Ostrich Ketchup', w:'1 дона', price:10, oldPrice:0, desc:'Кетчупи тез.', comp:'Помидор, адвиёт.', indic:'Барои таомҳо.' },
-    { id:'p22', cat:'g1', emoji:'🍵', img:'24.jpeg', tg:'Чой Кок 200г', ru:'Чай Кок 200г', en:'Kok Tea 200g', w:'200 г', price:10, oldPrice:0, desc:'Чойи хушбӯй.', comp:'Барги чой.', indic:'Барои нӯшидан.' },
-
-    // ← Кофе Жокей (сюда можно вставить свою прямую ссылку)
-    { id:'p23', cat:'g1', emoji:'☕', img:'21.jpg', tg:'Кофе Жокей', ru:'Кофе Жокей', en:'Jockey Coffee', w:'1 дона', price:30, oldPrice:0, desc:'Кофеи хушбӯй.', comp:'Донаҳои кофе.', indic:'Барои нӯшидан.' },
-
-    { id:'p24', cat:'b1', emoji:'🧂', img:'https://images.unsplash.com/photo-1626197031507-c17099753214?auto=format&fit=crop&w=300&q=80', tg:'Намак', ru:'Соль', en:'Salt', w:'1 кг', price:5, oldPrice:0, desc:'Намаки ошӣ.', comp:'Намак.', indic:'Барои таом.' },
-    { id:'p25', cat:'b1', emoji:'🧂', img:'https://images.unsplash.com/photo-1626197031507-c17099753214?auto=format&fit=crop&w=300&q=80', tg:'Намаки Росток 90г', ru:'Соль Росток 90г', en:'Rostok Salt 90g', w:'90 г', price:5, oldPrice:0, desc:'Намаки ошӣ.', comp:'Намак.', indic:'Барои таом.' },
-    { id:'p26', cat:'b1', emoji:'🥘', img:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=300&q=80', tg:'Приправа барои палав 150г', ru:'Приправа для плова 150г', en:'Pilaf Spices 150g', w:'150 г', price:10, oldPrice:0, desc:'Адвиёти палав.', comp:'Адвиёт.', indic:'Барои палав.' },
-    { id:'p27', cat:'b2', emoji:'🥫', img:'https://images.unsplash.com/photo-1582284540020-8acbe03f4924?auto=format&fit=crop&w=300&q=80', tg:'Томатни паста Plurha', ru:'Томатная паста Plurha', en:'Plurha Tomato Paste', w:'1 дона', price:22, oldPrice:0, desc:'Пастаи помидор.', comp:'Помидор.', indic:'Барои таом.' },
-    { id:'p28', cat:'sw', emoji:'🍦', img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80', tg:'Крем Шефдукат 1литр', ru:'Крем Шефдукат 1л', en:'Chefducat Cream 1L', w:'1 л', price:40, oldPrice:0, desc:'Креми ширӣ.', comp:'Шир, шакар.', indic:'Барои ширинӣ.' },
-    { id:'p29', cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1585671963253-1e1c4e0b3c9a?auto=format&fit=crop&w=300&q=80', tg:'Фери Рамил 1кг', ru:'Фейри Рамил 1кг', en:'Fairy Ramiel 1kg', w:'1 кг', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
-    { id:'p30', cat:'sw', emoji:'🍪', img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80', tg:'Печен Лайко 2кг', ru:'Печенье Лайко 2кг', en:'Laiko Cookies 2kg', w:'2 кг', price:40, oldPrice:0, desc:'Печени болаззат.', comp:'Орд, шакар.', indic:'Барои чой.' },
-    { id:'p31', cat:'sw', emoji:'🍬', img:'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=300&q=80', tg:'Понда 1кг', ru:'Понда 1кг', en:'Ponda Candy 1kg', w:'1 кг', price:55, oldPrice:0, desc:'Конфети болаззат.', comp:'Шакар, шоколад.', indic:'Барои чой.' },
-    { id:'p32', cat:'sw', emoji:'🍬', img:'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=300&q=80', tg:'Уско 2кг', ru:'Уско 2кг', en:'Usko Candy 2kg', w:'2 кг', price:25, oldPrice:0, desc:'Конфети болаззат.', comp:'Шакар.', indic:'Барои чой.' },
-    { id:'p33', cat:'sw', emoji:'🍫', img:'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80', tg:'Шакалод Френси', ru:'Шоколад Френси', en:'Frenzy Chocolate', w:'1 дона', price:50, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
-    { id:'p34', cat:'sw', emoji:'🍫', img:'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80', tg:'Шакалод Кракант', ru:'Шоколад Кракант', en:'Cracant Chocolate', w:'1 дона', price:55, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
-    { id:'p35', cat:'ch', emoji:'🧺', img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=300&q=80', tg:'Степ', ru:'Степ (Порошок)', en:'Step Powder', w:'1 дона', price:65, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
-    { id:'p36', cat:'sw', emoji:'🍫', img:'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80', tg:'Каровка', ru:'Коровка', en:'Korovka', w:'1 дона', price:35, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шир.', indic:'Барои нӯшокиҳо.' },
-    { id:'p37', cat:'sw', emoji:'🍫', img:'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=300&q=80', tg:'Шакалод Долар', ru:'Шоколад Доллар', en:'Dollar Chocolate', w:'1 дона', price:50, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
-    { id:'p38', cat:'sw', emoji:'🥔', img:'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=300&q=80', tg:'Чипа', ru:'Чипсы', en:'Chips', w:'1 дона', price:15, oldPrice:0, desc:'Чипсҳои болаззат.', comp:'Картошка, равған.', indic:'Барои истеъмол.' },
-    { id:'p39', cat:'b1', emoji:'🫛', img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80', tg:'Гарошек', ru:'Горошек', en:'Peas', w:'1 дона', price:15, oldPrice:0, desc:'Нахӯди консервӣ.', comp:'Нахӯд.', indic:'Барои салат.' },
-    { id:'p40', cat:'b1', emoji:'🌽', img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80', tg:'Кукуруз', ru:'Кукуруза', en:'Corn', w:'1 дона', price:15, oldPrice:0, desc:'Ҷуворимаккаи консервӣ.', comp:'Ҷуворимакка.', indic:'Барои салат.' },
-    { id:'p41', cat:'ch', emoji:'🧼', img:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=300&q=80', tg:'Собуни Раял', ru:'Мыло Раял', en:'Royal Soap', w:'1 дона', price:8, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
-    { id:'p42', cat:'ch', emoji:'🧼', img:'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=300&q=80', tg:'Собуни Крис', ru:'Мыло Крис', en:'Chris Soap', w:'1 дона', price:8, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
-    { id:'p43', cat:'ch', emoji:'🧼', img:'', tg:'Собуни Дуру', ru:'Мыло Дуру', en:'Duru Soap', w:'1 дона', price:10, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
-    { id:'p44', cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1585671963253-1e1c4e0b3c9a?auto=format&fit=crop&w=300&q=80', tg:'Фери Хот Пус Автомат', ru:'Фейри Хот Пус Автомат', en:'Fairy Hot Plus Auto', w:'1 дона', price:20, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
-    { id:'p45', cat:'ch', emoji:'🧴', img:'https://images.unsplash.com/photo-1585671963253-1e1c4e0b3c9a?auto=format&fit=crop&w=300&q=80', tg:'Фери Аве', ru:'Фейри Аве', en:'Fairy Ave', w:'1 дона', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+    { id:'p8',  cat:'ch', emoji:'🧴', img:'', tg:'Гели шустушӯи Весна 2л', ru:'Гель для стирки Весна 2л', en:'Vesna Laundry Gel 2L', w:'2 л', price:33, oldPrice:0, desc:'Гели шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p9',  cat:'ch', emoji:'🧴', img:'', tg:'Гели шустушӯи Эконом 3л', ru:'Гель для стир. Эконом 3л', en:'Economy Laundry Gel 3L', w:'3 л', price:45, oldPrice:0, desc:'Гели шустушӯии арзон.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p11', cat:'ch', emoji:'🧺', img:'', tg:'Парашок Галенуи 3кг', ru:'Порошок Галенуи 3кг', en:'Galenui Powder 3kg', w:'3 кг', price:55, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p12', cat:'ch', emoji:'🧺', img:'', tg:'Парашок Айна 450г', ru:'Порошок Айна 450г', en:'Aina Powder 450g', w:'450 г', price:12, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p13', cat:'ch', emoji:'🧻', img:'', tg:'Салфетка 130шт', ru:'Салфетки 130шт', en:'Napkins 130pcs', w:'130 шт', price:10, oldPrice:0, desc:'Салфеткаҳои коғазӣ.', comp:'Коғаз.', indic:'Барои миз.' },
+    { id:'p18', cat:'mk', emoji:'🥛', img:'', tg:'Ёгурт 95г', ru:'Йогурт 95г', en:'Yogurt 95g', w:'95 г', price:4, oldPrice:0, desc:'Ёгурти болаззат.', comp:'Шир, мева.', indic:'Барои истеъмол.' },
+    { id:'p19', cat:'sw', emoji:'🍪', img:'', tg:'Печен Зарпанд', ru:'Печенье Зарпанд', en:'Zarpand Cookies', w:'1 кг', price:40, oldPrice:0, desc:'Печени болаззат.', comp:'Орд, шакар, равған.', indic:'Барои чой.' },
+    { id:'p20', cat:'sw', emoji:'🍪', img:'', tg:'Печен Стела 100г', ru:'Печенье Стела 100г', en:'Stella Cookies 100g', w:'100 г', price:10, oldPrice:0, desc:'Печени хушк.', comp:'Орд, шакар, равған.', indic:'Барои чой.' },
+    { id:'p21', cat:'b2', emoji:'🍅', img:'', tg:'Кетчуп Остриц', ru:'Кетчуп Остриц', en:'Ostrich Ketchup', w:'1 дона', price:10, oldPrice:0, desc:'Кетчупи тез.', comp:'Помидор, адвиёт.', indic:'Барои таомҳо.' },
+    { id:'p24', cat:'b1', emoji:'🧂', img:'', tg:'Намак', ru:'Соль', en:'Salt', w:'1 кг', price:5, oldPrice:0, desc:'Намаки ошӣ.', comp:'Намак.', indic:'Барои таом.' },
+    { id:'p25', cat:'b1', emoji:'🧂', img:'', tg:'Намаки Росток 90г', ru:'Соль Росток 90г', en:'Rostok Salt 90g', w:'90 г', price:5, oldPrice:0, desc:'Намаки ошӣ.', comp:'Намак.', indic:'Барои таом.' },
+    { id:'p26', cat:'b1', emoji:'🥘', img:'', tg:'Приправа барои палав 150г', ru:'Приправа для плова 150г', en:'Pilaf Spices 150g', w:'150 г', price:10, oldPrice:0, desc:'Адвиёти палав.', comp:'Адвиёт.', indic:'Барои палав.' },
+    { id:'p27', cat:'b2', emoji:'🥫', img:'', tg:'Томатни паста Plurha', ru:'Томатная паста Plurha', en:'Plurha Tomato Paste', w:'1 дона', price:22, oldPrice:0, desc:'Пастаи помидор.', comp:'Помидор.', indic:'Барои таом.' },
+    { id:'p28', cat:'sw', emoji:'🍦', img:'', tg:'Крем Шефдукат 1литр', ru:'Крем Шефдукат 1л', en:'Chefducat Cream 1L', w:'1 л', price:40, oldPrice:0, desc:'Креми ширӣ.', comp:'Шир, шакар.', indic:'Барои ширинӣ.' },
+    { id:'p29', cat:'ch', emoji:'🧴', img:'', tg:'Фери Рамил 1кг', ru:'Фейри Рамил 1кг', en:'Fairy Ramiel 1kg', w:'1 кг', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+    { id:'p30', cat:'sw', emoji:'🍪', img:'', tg:'Печен Лайко 2кг', ru:'Печенье Лайко 2кг', en:'Laiko Cookies 2kg', w:'2 кг', price:40, oldPrice:0, desc:'Печени болаззат.', comp:'Орд, шакар.', indic:'Барои чой.' },
+    { id:'p31', cat:'sw', emoji:'🍬', img:'', tg:'Понда 1кг', ru:'Понда 1кг', en:'Ponda Candy 1kg', w:'1 кг', price:55, oldPrice:0, desc:'Конфети болаззат.', comp:'Шакар, шоколад.', indic:'Барои чой.' },
+    { id:'p32', cat:'sw', emoji:'🍬', img:'', tg:'Уско 2кг', ru:'Уско 2кг', en:'Usko Candy 2kg', w:'2 кг', price:25, oldPrice:0, desc:'Конфети болаззат.', comp:'Шакар.', indic:'Барои чой.' },
+    { id:'p33', cat:'sw', emoji:'🍫', img:'', tg:'Шоколади Френси', ru:'Шоколад Френси', en:'Frenzy Chocolate', w:'1 дона', price:50, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
+    { id:'p34', cat:'sw', emoji:'🍫', img:'', tg:'Шоколади Кракант', ru:'Шоколад Кракант', en:'Cracant Chocolate', w:'1 дона', price:55, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
+    { id:'p35', cat:'ch', emoji:'🧺', img:'', tg:'Степ', ru:'Степ (Порошок)', en:'Step Powder', w:'1 дона', price:65, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+    { id:'p36', cat:'sw', emoji:'🍫', img:'', tg:'Каровка', ru:'Коровка', en:'Korovka', w:'1 дона', price:35, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шир.', indic:'Барои нӯшокиҳо.' },
+    { id:'p37', cat:'sw', emoji:'🍫', img:'', tg:'Шоколади Долар', ru:'Шоколад Доллар', en:'Dollar Chocolate', w:'1 дона', price:50, oldPrice:0, desc:'Шоколади болаззат.', comp:'Какао, шакар.', indic:'Барои нӯшокиҳо.' },
+    { id:'p38', cat:'sw', emoji:'🥔', img:'', tg:'Чипс', ru:'Чипсы', en:'Chips', w:'1 дона', price:15, oldPrice:0, desc:'Чипсҳои болаззат.', comp:'Картошка, равған.', indic:'Барои истеъмол.' },
+    { id:'p44', cat:'ch', emoji:'🧴', img:'', tg:'Фери Хот Пус Автомат', ru:'Фейри Хот Пус Автомат', en:'Fairy Hot Plus Auto', w:'1 дона', price:20, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+    { id:'p45', cat:'ch', emoji:'🧴', img:'', tg:'Фери Аве', ru:'Фейри Аве', en:'Fairy Ave', w:'1 дона', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
     { id:'p46', cat:'ch', emoji:'🧴', img:'', tg:'Фери Файз', ru:'Фейри Файз', en:'Fairy Faiz', w:'1 дона', price:20, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' }
 ];
-
-
 const byId = id => PRODUCTS.find(p => p.id === id);
 
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
 let state={cart:load(LS.cart,{}),favs:load(LS.favs,[]),theme:localStorage.getItem(LS.theme)||'light',lang:localStorage.getItem(LS.lang)||'tg',profile:load(LS.profile,{name:'',phone:'',address:'',avatar:''}),page:'home',cat:'all',q:''};
-let sortBy='def',fromPop=false;
+let sortBy='def',fromPop=false,homeLoading=false;
+const pageScroll = {};
 const D=()=>I18N[state.lang];
 const t=k=>D()[k]||k;
 const count=()=>Object.values(state.cart).reduce((a,b)=>a+b,0);
 const subtotal=()=>Object.entries(state.cart).reduce((s,[id,q])=>{const p=byId(id);return s+(p?p.price*q:0)},0);
 const fee=s=>s>=FREE?0:FEE;
 
-/* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded',()=>{
   history.replaceState({p:'home'},'');
   document.documentElement.setAttribute('data-theme',state.theme);
@@ -450,11 +586,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('phone-input').addEventListener('input',maskPhone);
   $('w-phone').addEventListener('input',maskPhone);
   ['w-name','w-phone','w-addr'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')submitWelcome()}));
-  document.querySelector('main').addEventListener('scroll',e=>{$('to-top').style.display=e.target.scrollTop>400?'block':'none'});
+  const mainEl=document.querySelector('main');
+  mainEl.addEventListener('scroll',()=>{
+    $('to-top').style.display=mainEl.scrollTop>400?'block':'none';
+    if(state.page==='home'&&!homeLoading&&mainEl.scrollTop+mainEl.clientHeight>=mainEl.scrollHeight-500){
+      loadMoreHome();
+    }
+  });
   window.addEventListener('popstate',e=>{fromPop=true;go((e.state&&e.state.p)||'home');fromPop=false});
   applyLang();
   initBannerSlider();
-  $('popular-products').innerHTML='<div class="skeleton"></div><div class="skeleton"></div>';
+  $('home-feed').innerHTML='<div class="skeleton"></div><div class="skeleton"></div>';
   setTimeout(renderHome,500);
   if(state.profile.phone)localStorage.setItem(LS.onb,'1');
   setTimeout(()=>{
@@ -475,7 +617,6 @@ function submitWelcome(){
   toast('✅ '+t('saved'));
 }
 
-/* ---------- язык ---------- */
 function applyLang(){
   const d=D();
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);
@@ -484,43 +625,51 @@ function applyLang(){
   $('w-name').placeholder=d.name;$('w-addr').placeholder=d.address;
   $('name-input').placeholder=d.name;$('address-input').placeholder=d.address;
   $('sort-sel').innerHTML=['sortDef','asc','desc','az'].map((k,i)=>{const v=['def','asc','desc','az'][i];return `<option value="${v}" ${sortBy===v?'selected':''}>${d[k]}</option>`}).join('');
-  renderProfile();renderBanners();renderCats();renderCatalog();renderHome();updateCartUI();
+  renderProfile();renderBanners();renderCats();renderCatalog();
+  if($('home-feed').children.length===0) renderHome();
+  updateCartUI();
   if(state.page==='cart')renderCart();
   if(state.page==='favorites')renderFavs();
 }
 function cycleLang(){const o=['tg','ru','en'];state.lang=o[(o.indexOf(state.lang)+1)%3];localStorage.setItem(LS.lang,state.lang);applyLang()}
 function toggleTheme(){state.theme=state.theme==='light'?'dark':'light';localStorage.setItem(LS.theme,state.theme);document.documentElement.setAttribute('data-theme',state.theme);$('theme-switch').checked=state.theme==='dark';$('theme-btn').textContent=state.theme==='dark'?'☀️':'🌙'}
 
-/* ---------- навигация ---------- */
 function go(p){
+  const main=document.querySelector('main');
+  if(state.page!==p)pageScroll[state.page]=main.scrollTop;
   state.page=p;
   document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
   $('page-'+p).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===p));
   if(p==='cart')renderCart();
   if(p==='favorites')renderFavs();
-  if(p==='home')renderRecent();
-  document.querySelector('main').scrollTop=0;
+  main.scrollTop = fromPop ? (pageScroll[p]||0) : 0;
   renderBar();
   if(!fromPop&&!(history.state&&history.state.p===p))history.pushState({p},'');
 }
 
-/* ---------- карточки ---------- */
 const HEART='<svg fill="FILL" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>';
 const imgTag=(p,cls)=>p.img?`<img src="${p.img}" class="${cls}" loading="lazy" alt="" onerror="this.outerHTML='<div class=\\'${cls} emoji\\'>${p.emoji}</div>'">`:`<div class="${cls} emoji">${p.emoji}</div>`;
-function renderProducts(cid,items){
-  const c=$(cid);
-  if(!items.length){c.innerHTML=`<div class="empty-msg">🔍 ${t('none')}</div>`;return}
-  c.innerHTML=items.map(p=>{
-    const f=state.favs.includes(p.id);
-    return `<div class="product-card" onclick="openProduct('${p.id}')">
+function cardHTML(p){
+  const f=state.favs.includes(p.id);
+  return `<div class="product-card" onclick="openProduct('${p.id}')">
       ${p.old?`<div class="disc-badge">-${Math.round((1-p.price/p.old)*100)}%</div>`:''}
       <button class="fav-btn ${f?'active':''}" onclick="event.stopPropagation();toggleFav('${p.id}',this)">${HEART.replace('FILL',f?'currentColor':'none')}</button>
       <div class="product-img-container">${imgTag(p,'product-img')}</div>
       <div class="product-price">${p.price} ${CUR}${p.old?`<s>${p.old} ${CUR}</s>`:''}</div>
       <div class="product-name">${p[state.lang]}</div>
       <div class="product-dosage">${p.w}</div>
-      <div class="card-act" data-id="${p.id}"></div></div>`}).join('');
+      <div class="card-act" data-id="${p.id}"></div></div>`;
+}
+function renderProducts(cid,items){
+  const c=$(cid);
+  if(!items.length){c.innerHTML=`<div class="empty-msg">🔍 ${t('none')}</div>`;return}
+  c.innerHTML=items.map(cardHTML).join('');
+  syncCards();
+}
+function appendProducts(cid,items){
+  const c=$(cid);
+  c.insertAdjacentHTML('beforeend', items.map(cardHTML).join(''));
   syncCards();
 }
 function syncCards(){
@@ -533,37 +682,36 @@ function syncCards(){
 function cardQty(id,d){d>0?addToCart(id):updateQty(id,-1)}
 
 function renderBanners(){
-  $('banner-slider').innerHTML=BANNERS.map((b,i)=>`<div class="banner" data-i="${i}" onclick="bannerGo(${i})" style="background-image:url('${b.img}')"></div>`).join('');
+  $('banner-slider').innerHTML=BANNERS.map((b,i)=>`<div class="banner" data-i="${i}" onclick="bannerGo(${i})"><img src="${b.img}" alt="Banner ${i+1}" draggable="false" onerror="this.parentElement.style.background='linear-gradient(135deg,#0d5e33,#27b365)';this.style.display='none'"></div>`).join('');
   $('banner-dots').innerHTML=BANNERS.length>1?BANNERS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
 }
 function bannerGo(i){const l=BANNERS[i].link;if(!l)return;l==='catalog'?(state.cat='all',renderCats(),renderCatalog(),go('catalog')):filterCat(l)}
 let bannerTimer;
 function initBannerSlider(){
   const sl=$('banner-slider');
-  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);document.querySelectorAll('#banner-dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
+  const idx=()=>{const b=sl.children[0];if(!b)return 0;const step=b.getBoundingClientRect().width+12;return Math.round(sl.scrollLeft/step)};
+  sl.addEventListener('scroll',()=>{const i=idx();document.querySelectorAll('#banner-dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
   clearInterval(bannerTimer);
-  bannerTimer=setInterval(()=>{if(state.page!=='home'||BANNERS.length<2)return;const i=(Math.round(sl.scrollLeft/sl.clientWidth)+1)%BANNERS.length;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})},4500);
+  bannerTimer=setInterval(()=>{if(state.page!=='home'||BANNERS.length<2)return;const i=(idx()+1)%BANNERS.length;const b=sl.children[i];if(b)sl.scrollTo({left:b.offsetLeft-sl.offsetLeft,behavior:'smooth'})},4500);
 }
 function renderCats(){
-  $('home-categories').innerHTML=CATS.filter(c=>c.id!=='all').map(c=>`<div class="category-item" onclick="filterCat('${c.id}')"><div class="category-icon">${c.emoji}</div><span>${c[state.lang]}</span></div>`).join('');
+  $('home-categories').innerHTML=CATS.filter(c=>c.id!=='all').map(c=>`<div class="category-item" onclick="filterCat('${c.id}')"><div class="category-icon cat-${c.id}">${CAT_ICONS[c.id]||c.emoji}</div><span>${c[state.lang]}</span></div>`).join('');
   $('catalog-tabs').innerHTML=CATS.map(c=>`<button class="tab-btn ${state.cat===c.id?'active':''}" onclick="filterCat('${c.id}')">${c[state.lang]}</button>`).join('');
 }
 function filterCat(id){state.cat=id;renderCats();renderCatalog();if(state.page!=='catalog')go('catalog')}
+
 function renderHome(){
-  renderProducts('popular-products',PRODUCTS.slice(0,4));
-  const d=PRODUCTS.filter(p=>p.old);
-  $('disc-wrap').classList.toggle('hidden',!d.length);
-  if(d.length)renderProducts('discount-products',d);
-  renderRecent();
+  if(!PRODUCTS.length) return;
+  renderProducts('home-feed', shuffle(PRODUCTS));
+  homeLoading=false;
 }
-function renderRecent(){
-  const items=load(LS.recent,[]).map(byId).filter(Boolean).slice(0,4),w=$('recent-wrap');
-  if(!items.length){w.innerHTML='';return}
-  w.innerHTML=`<div class="section-title"><h2>${t('recent')}</h2></div><div class="product-grid" id="recent-grid"></div>`;
-  renderProducts('recent-grid',items);
+function loadMoreHome(){
+  if(homeLoading) return;
+  homeLoading=true;
+  appendProducts('home-feed', shuffle(PRODUCTS));
+  setTimeout(()=>homeLoading=false,400);
 }
 
-/* ---------- каталог и поиск ---------- */
 function renderCatalog(){
   let a=PRODUCTS.slice();
   if(state.cat!=='all')a=a.filter(p=>p.cat===state.cat);
@@ -578,10 +726,8 @@ function renderCatalog(){
 function onSearch(v){state.q=v;$('s-clear').style.display=v?'block':'none';if(state.page!=='catalog')go('catalog');renderCatalog()}
 function clearSearch(){$('search-input').value='';onSearch('')}
 
-/* ---------- товар ---------- */
 function openProduct(id){
   const p=byId(id);if(!p)return;
-  save(LS.recent,[id,...load(LS.recent,[]).filter(x=>x!==id)].slice(0,8));
   const f=state.favs.includes(id),catName=CATS.find(c=>c.id===p.cat)[state.lang];
   const rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==id).slice(0,4);
   $('product-detail-content').innerHTML=`
@@ -606,7 +752,6 @@ function shareProduct(id){
   else if(navigator.clipboard)navigator.clipboard.writeText(`${txt} ${location.href}`).then(()=>toast('✅ '+t('copied')));
 }
 
-/* ---------- корзина ---------- */
 function addToCart(id){state.cart[id]=(state.cart[id]||0)+1;save(LS.cart,state.cart);updateCartUI();toast(`✅ ${byId(id)[state.lang]} ${t('added')}`)}
 function removeFromCart(id){delete state.cart[id];save(LS.cart,state.cart);updateCartUI();renderCart()}
 function updateQty(id,d){const n=(state.cart[id]||0)+d;if(n<=0)return removeFromCart(id);state.cart[id]=n;save(LS.cart,state.cart);updateCartUI();renderCart()}
@@ -650,7 +795,6 @@ function maskPhone(e){
   e.target.value=d?o:'';
 }
 
-/* ---------- избранное ---------- */
 function toggleFav(id,btn){
   const i=state.favs.indexOf(id);i>-1?state.favs.splice(i,1):state.favs.push(id);
   save(LS.favs,state.favs);
@@ -663,7 +807,6 @@ function renderFavs(){
   if(a.length)renderProducts('favorites-list',a);else $('favorites-list').innerHTML='';
 }
 
-/* ---------- заказ ---------- */
 function checkout(method){
   const name=$('name-input').value.trim(),phone=$('phone-input').value.trim(),address=$('address-input').value.trim();
   if(phone.replace(/\D/g,'').length<12){toast('📞 '+t('badPhone'));$('phone-input').focus();return}
@@ -683,7 +826,6 @@ function checkout(method){
   toast('✅ '+t('sent'));clearCart();
 }
 
-/* ---------- профиль ---------- */
 function renderProfile(){
   const p=state.profile;
   $('prof-name').textContent=(p.name||t('guest'))+' ✎';
@@ -701,7 +843,6 @@ function uploadAvatar(e){
 function editField(field){openModal('input',field)}
 function clearData(){if(!confirm(t('confirm')))return;localStorage.clear();location.reload()}
 
-/* ---------- модальное окно ---------- */
 function openModal(type,field){
   const ok=$('modal-ok'),cancel=$('modal-cancel'),inp=$('modal-input'),text=$('modal-text');
   cancel.textContent=t('cancel');cancel.style.display='block';ok.style.display='none';inp.style.display='none';
